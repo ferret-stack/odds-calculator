@@ -7,15 +7,15 @@
     "avg_reds": 0.12
   },
   "Chris Kavanagh": {
-    "games": 129,
-    "games_with_card_data": 100,
-    "avg_booking_points": 40.2,
-    "avg_yellows": 3.6,
+    "games": 130,
+    "games_with_card_data": 101,
+    "avg_booking_points": 40.4,
+    "avg_yellows": 3.7,
     "avg_reds": 0.15
   },
   "Michael Oliver": {
-    "games": 166,
-    "games_with_card_data": 138,
+    "games": 167,
+    "games_with_card_data": 139,
     "avg_booking_points": 37.1,
     "avg_yellows": 3.3,
     "avg_reds": 0.15
@@ -42,9 +42,9 @@
     "avg_reds": 0.11
   },
   "Craig Pawson": {
-    "games": 132,
-    "games_with_card_data": 111,
-    "avg_booking_points": 42.3,
+    "games": 133,
+    "games_with_card_data": 112,
+    "avg_booking_points": 42.2,
     "avg_yellows": 3.9,
     "avg_reds": 0.12
   },
@@ -98,11 +98,11 @@
     "avg_reds": 0.09
   },
   "Peter Bankes": {
-    "games": 100,
-    "games_with_card_data": 79,
-    "avg_booking_points": 43.9,
+    "games": 101,
+    "games_with_card_data": 80,
+    "avg_booking_points": 44.1,
     "avg_yellows": 4.1,
-    "avg_reds": 0.11
+    "avg_reds": 0.12
   },
   "Simon Hooper": {
     "games": 116,
@@ -119,16 +119,16 @@
     "avg_reds": 0.1
   },
   "Darren England": {
-    "games": 96,
-    "games_with_card_data": 73,
-    "avg_booking_points": 39.6,
+    "games": 97,
+    "games_with_card_data": 74,
+    "avg_booking_points": 39.5,
     "avg_yellows": 3.8,
     "avg_reds": 0.05
   },
   "Robert Jones": {
-    "games": 106,
-    "games_with_card_data": 88,
-    "avg_booking_points": 40.1,
+    "games": 107,
+    "games_with_card_data": 89,
+    "avg_booking_points": 40.2,
     "avg_yellows": 3.8,
     "avg_reds": 0.08
   },
@@ -203,11 +203,11 @@
     "avg_reds": 0.22
   },
   "Samuel Barrott": {
-    "games": 63,
-    "games_with_card_data": 39,
-    "avg_booking_points": 37.7,
+    "games": 64,
+    "games_with_card_data": 40,
+    "avg_booking_points": 37.6,
     "avg_yellows": 3.6,
-    "avg_reds": 0.05
+    "avg_reds": 0.07
   },
   "Simon Allison": {
     "games": 4,
@@ -259,18 +259,18 @@
     "avg_reds": 0.0
   },
   "Andy Madley": {
-    "games": 35,
-    "games_with_card_data": 14,
-    "avg_booking_points": 37.9,
+    "games": 36,
+    "games_with_card_data": 15,
+    "avg_booking_points": 38.0,
     "avg_yellows": 3.8,
     "avg_reds": 0.0
   },
   "Thomas Bramall": {
-    "games": 34,
-    "games_with_card_data": 11,
-    "avg_booking_points": 37.3,
-    "avg_yellows": 2.8,
-    "avg_reds": 0.36
+    "games": 35,
+    "games_with_card_data": 12,
+    "avg_booking_points": 37.5,
+    "avg_yellows": 2.9,
+    "avg_reds": 0.33
   },
   "Jarred Gillett": {
     "games": 38,
@@ -315,10 +315,10 @@
     "avg_reds": 0.0
   },
   "Adam Herczeg": {
-    "games": 2,
-    "games_with_card_data": 1,
-    "avg_booking_points": 50.0,
-    "avg_yellows": 5.0,
+    "games": 3,
+    "games_with_card_data": 2,
+    "avg_booking_points": 45.0,
+    "avg_yellows": 4.5,
     "avg_reds": 0.0
   }
 }
