@@ -1,5 +1,5 @@
 """
-MW12 blog numbers: one Markdown file of model and observed figures per fixture.
+Matchweek blog numbers: one Markdown file of model and observed figures per fixture.
 
 Read-only. Reuses the production pricing functions rather than restating them:
   - band H/D/A  -> elo_calculator.calculate_fair_odds (as pipeline/run_pipeline.py)
@@ -7,11 +7,17 @@ Read-only. Reuses the production pricing functions rather than restating them:
 calculate_poisson returns only the score grid, so the "model goals" figures are
 the grid's marginal means (0-15 grid, 6dp cells), not a re-derived formula.
 
+The fixtures are whatever data/upcoming_fixtures.json holds; the matchweek
+number only labels the output. The E0 CSV (football-data format) is read only to
+check the Leeds v Newcastle caveat still matches the data.
+
 Prints only "written <path>". Run from the repo root with the venv:
-    venv/bin/python tools/mw_post_numbers.py
+    venv/bin/python tools/mw_post_numbers.py <matchweek> <path/to/E0.csv>
 """
 
+import argparse
 import contextlib
+import csv
 import io
 import json
 import sys
@@ -24,10 +30,9 @@ from elo_calculator import calculate_fair_odds  # noqa: E402
 from odds_calculator import OddsCalculator  # noqa: E402
 
 DATA = ROOT / 'data'
-OUT = ROOT / 'docs' / 'posts' / 'mw12_numbers.md'
+POSTS = ROOT / 'docs' / 'posts'
 
-MW12_FIRST, MW12_LAST = '2026-11-27', '2026-11-29'
-MW12_FIXTURES = 10
+FIXTURES_PER_MW = 10
 SEASON_START = '2026-07-01'
 ARTIFACT_TEAMS = {'Season', 'Start'}
 
@@ -43,7 +48,12 @@ SRC_FIX = 'data/upcoming_fixtures.json'
 SRC_ELO = 'data/current_elo.json'
 SRC_MD = 'data/matches_data.json'
 TAG_BAND = '[model: calculate_fair_odds | data/elo_bands.json + data/current_elo.json]'
-TAG_POIS = '[model: calculate_poisson | data/matches_data.json + data/current_elo.json]'
+# calculate_poisson's grid comes from goals in matches_data.json only. ELO values
+# never enter it; current_elo.json only decides which teams get a grid at all.
+TAG_POIS = '[model: calculate_poisson | data/matches_data.json]'
+
+# Leeds v Newcastle caveat: kept until the user confirms the data is fixed.
+LN_HOME, LN_AWAY, LN_DATE, LN_SCORE = 'Leeds', 'Newcastle', '2026-09-14', (4, 1)
 
 
 def die(msg):
@@ -69,6 +79,80 @@ def elo_of(current_elo, team):
     if v is None:
         die(f'no rating in {SRC_ELO} for {team!r}')
     return v['elo'] if isinstance(v, dict) else v
+
+
+def is_artifact(m):
+    return m.get('home_team') in ARTIFACT_TEAMS or m.get('away_team') in ARTIFACT_TEAMS
+
+
+def count_out_of_order(matches):
+    """How many 2026/27 matches sit before an older match in file order."""
+    n = 0
+    earliest_later = None
+    for m in reversed(matches):
+        if is_artifact(m):
+            continue
+        d = m.get('date', '')
+        if d >= SEASON_START and earliest_later is not None and earliest_later < d:
+            n += 1
+        if earliest_later is None or d < earliest_later:
+            earliest_later = d
+    return n
+
+
+def last10(team, seq):
+    """Mirror calculate_team_stats: last 10 scored matches from the end of seq."""
+    out = []
+    for i, m in reversed(seq):
+        if team in (m.get('home_team'), m.get('away_team')):
+            out.append(i)
+            if len(out) >= 10:
+                break
+    return set(out)
+
+
+def check_windows(matches, teams):
+    """Stop if any team's Poisson last-10 window differs between file and date order.
+
+    calculate_team_stats takes the last 10 from the end of the file. The Poisson
+    inputs are means over that window, so only which matches are in it matters,
+    not their order inside it.
+    """
+    scored = [(i, m) for i, m in enumerate(matches)
+              if 'home_goals' in m and 'away_goals' in m]
+    by_date = sorted(scored, key=lambda t: t[1].get('date', ''))  # stable on ties
+    bad = [t for t in teams if last10(t, scored) != last10(t, by_date)]
+    if bad:
+        die(f'the Poisson last-10 window in {SRC_MD} differs between file order and '
+            f'date order for: {", ".join(sorted(bad))}. No numbers were written.')
+
+
+def e0_date(s):
+    d, mth, y = s.strip().split('/')
+    return f'{int(y) + 2000 if len(y) == 2 else int(y):04d}-{int(mth):02d}-{int(d):02d}'
+
+
+def check_leeds_newcastle(e0_path, matches):
+    """The caveat says the match is in E0 but missing from matches_data. Check both."""
+    try:
+        with open(e0_path, newline='', encoding='utf-8-sig') as f:
+            rows = list(csv.DictReader(f))
+    except OSError as e:
+        die(f'cannot read E0 file {e0_path}: {e.strerror}')
+    need = {'Date', 'HomeTeam', 'AwayTeam', 'FTHG', 'FTAG'}
+    if not rows or not need <= set(rows[0]):
+        die(f'{e0_path} is empty or lacks the football-data columns {sorted(need)}')
+    in_e0 = [r for r in rows
+             if r['HomeTeam'] == LN_HOME and r['AwayTeam'] == LN_AWAY
+             and e0_date(r['Date']) == LN_DATE
+             and (int(r['FTHG']), int(r['FTAG'])) == LN_SCORE]
+    in_md = [m for m in matches
+             if m.get('home_team') == LN_HOME and m.get('away_team') == LN_AWAY
+             and m.get('date', '') >= SEASON_START]
+    if not in_e0 or in_md:
+        die(f'the {LN_HOME} {LN_SCORE[0]}-{LN_SCORE[1]} {LN_AWAY} ({LN_DATE}) caveat no '
+            f'longer matches the data (in E0: {bool(in_e0)}; 2026/27 {LN_HOME} v '
+            f'{LN_AWAY} in {SRC_MD}: {bool(in_md)}). Review the caveat before running.')
 
 
 def grid_numbers(matrix):
@@ -101,7 +185,7 @@ def season_averages(matches, team):
     for m in matches:
         if m.get('date', '') < SEASON_START:
             continue
-        if m.get('home_team') in ARTIFACT_TEAMS or m.get('away_team') in ARTIFACT_TEAMS:
+        if is_artifact(m):
             continue
         if team == m.get('home_team'):
             us, them = 'home', 'away'
@@ -187,31 +271,62 @@ def fixture_block(fx, current_elo, elo_bands, calc, matches):
     return L
 
 
+def parse_args():
+    ap = argparse.ArgumentParser(description='Write docs/posts/mw<N>_numbers.md.')
+    ap.add_argument('matchweek', type=int, help='matchweek number, labels the output')
+    ap.add_argument('e0', type=Path, help='football-data E0 CSV for 2026/27')
+    a = ap.parse_args()
+    if not 1 <= a.matchweek <= 38:
+        die(f'matchweek must be 1..38, got {a.matchweek}')
+    if a.e0.name == '2026.csv':
+        die('2026.csv is the sealed 2025/26 holdout; pass the 2026/27 E0 file')
+    return a
+
+
 def main():
+    args = parse_args()
+    mw = args.matchweek
+    out = POSTS / f'mw{mw}_numbers.md'
+    if out.exists():
+        die(f'{out.relative_to(ROOT)} already exists; delete it first to regenerate')
+
+    matches = load(DATA / 'matches_data.json')
+    check_leeds_newcastle(args.e0, matches)
+
     fixtures = load(DATA / 'upcoming_fixtures.json')
-    mw12 = [f for f in fixtures if MW12_FIRST <= f.get('date', '') <= MW12_LAST]
-    if len(fixtures) != MW12_FIXTURES or len(mw12) != MW12_FIXTURES:
-        die(f'expected exactly {MW12_FIXTURES} fixtures dated {MW12_FIRST}..{MW12_LAST} '
-            f'in {SRC_FIX}; found {len(mw12)} of {len(fixtures)}')
-    mw12.sort(key=lambda f: (f['date'], f.get('time', ''), f['home_team']))
+    teams = [t for f in fixtures for t in (f['home_team'], f['away_team'])]
+    if len(fixtures) != FIXTURES_PER_MW or len(set(teams)) != 2 * FIXTURES_PER_MW:
+        die(f'expected {FIXTURES_PER_MW} fixtures with {2 * FIXTURES_PER_MW} different '
+            f'teams in {SRC_FIX}; found {len(fixtures)} fixtures, {len(set(teams))} teams')
+    last_played = max((m['date'] for m in matches
+                       if m.get('date', '') >= SEASON_START and not is_artifact(m)
+                       and 'home_goals' in m and 'away_goals' in m), default='')
+    early = [f for f in fixtures if f.get('date', '') <= last_played]
+    if early:
+        die(f'{len(early)} fixture(s) in {SRC_FIX} are dated on or before the last '
+            f'played match in {SRC_MD} ({last_played}); the fixtures file looks stale')
+    check_windows(matches, set(teams))
+    out_of_order = count_out_of_order(matches)
+    fixtures.sort(key=lambda f: (f['date'], f.get('time', ''), f['home_team']))
 
     current_elo = load(DATA / 'current_elo.json')
     elo_bands = load(DATA / 'elo_bands.json')
-    matches = load(DATA / 'matches_data.json')
 
     # OddsCalculator prints load messages; keep stdout to the one result line.
     with contextlib.redirect_stdout(io.StringIO()):
         calc = OddsCalculator(data_dir=str(DATA))
-        blocks = [fixture_block(f, current_elo, elo_bands, calc, matches) for f in mw12]
+        blocks = [fixture_block(f, current_elo, elo_bands, calc, matches) for f in fixtures]
 
     lines = [
-        '# MW12 numbers',
+        f'# MW{mw} numbers',
         '',
         'Generated by `tools/mw_post_numbers.py`. Read-only against production data.',
         '',
         '**Tags.** `[observed: file]` = read straight from that file. '
         '`[model: function | inputs]` = computed by that existing function. '
         '"Model goals" are the Poisson grid means from `calculate_poisson`; they are not xG. '
+        'The Poisson grid uses goals from `data/matches_data.json` only: ELO ratings do not '
+        'enter it, and `data/current_elo.json` only decides which teams get a grid. '
         'PL-site xG appears only in the season averages table.',
         '',
         '**Known data caveats (not fixed here):**',
@@ -219,18 +334,21 @@ def main():
         '- Leeds 4-1 Newcastle (14 Sep 2026) is in `data/E0_2627.csv` but missing from '
         '`data/matches_data.json` and `data/elo_history.json`. Both clubs\' ELO, Poisson '
         'inputs and season averages exclude it.',
-        '- `data/matches_data.json` is not in date order, and `calculate_team_stats` takes '
-        'each team\'s "last 10" from the end of the file. The Poisson window is therefore '
-        'the last 10 by file order, not by date.',
+        '- `calculate_team_stats` takes each team\'s "last 10" from the end of '
+        '`data/matches_data.json`. '
+        + (f'The file is not fully in date order ({out_of_order} 2026/27 match(es) sit '
+           'before an older one). ' if out_of_order else '')
+        + 'This script checked that every '
+        'fixture team\'s last-10 window holds the same matches by file order as by date.',
         '- Kick-off times are as stored; the file does not state a time zone.',
         '',
     ]
     for b in blocks:
         lines.extend(b)
 
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text('\n'.join(lines))
-    print(f'written {OUT.relative_to(ROOT)}')
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text('\n'.join(lines))
+    print(f'written {out.relative_to(ROOT)}')
 
 
 if __name__ == '__main__':
