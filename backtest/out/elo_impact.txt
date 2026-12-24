@@ -1,0 +1,50 @@
+baseline equals current_elo.json: True | elo_bands.json (excl. cards): True | promoted seed 1685
+promoted seed by scenario {'reorder only': 1685, 'dups out': 1686, 'missing in': 1685, 'all': 1685} | with the last 2025/26 round included, stored data: 1689
+Leeds v Newcastle 2026-09-14 alone: 4 - 1 {'Leeds': 12, 'Newcastle': -8}
+late-seed effect alone: {'Aston Villa': 1, 'Newcastle': 1, 'Leeds': 1, 'Hull City': 3, 'Coventry City': 3, 'Ipswich': 3}
+swapped dates: 0 for every club (the chain runs in match_id order and never reads the date)
+club             now  corrected  change | missing  dups  order | rank of 20
+Arsenal          2017      2017       +0 |     -2     +0     +0 | 1->1
+Man City         1978      1983       +5 |     +4     +2     -1 | 2->2
+Liverpool        1896      1901       +5 |     +5     -1     +1 | 3->3
+Brighton         1873      1875       +2 |     +2     +0     +0 | 4->4
+Aston Villa      1867      1866       -1 |     -1     +0     +0 | 5->5
+Brentford        1853      1850       -3 |     -2     -1     -1 | 6->6
+Newcastle        1850      1837      -13 |    -13     +0     +1 | 7->7
+Bournemouth      1824      1832       +8 |     +9     +0     +0 | 8->8
+Chelsea          1811      1813       +2 |     +2     -1     +0 | 9->10
+Leeds            1802      1814      +12 |    +13     +1     +0 | 10->9
+Man Utd          1796      1792       -4 |     -3     -1     +0 | 11->12
+Nott'm Forest    1791      1794       +3 |     +3     -2     +1 | 12->11
+Everton          1770      1768       -2 |     -1     -1     +0 | 13->13
+Spurs            1769      1765       -4 |     -3     +0     +0 | 14->15
+Fulham           1766      1767       +1 |     +1     -1     +0 | 15->14
+Hull City        1753      1752       -1 |     +0     +1     +0 | 16->16
+Crystal Palace   1732      1734       +2 |     +1     +0     +0 | 17->17
+Sunderland       1711      1714       +3 |     +3     -1     +0 | 18->18
+Coventry City    1674      1674       +0 |     +0     +0     +0 | 19->19
+Ipswich          1660      1660       +0 |     +0     +1     +0 | 20->20
+mean abs change 3.55 max 13
+band  games now->corrected  stronger  draw  weaker  over2.5
+  1  713->741  40.5->39.7  25.4->26.3  34.1->34.0  54.8->54.4
+  2  566->593  49.1->47.9  25.1->24.8  25.8->27.3  51.1->50.6
+  3  420->419  53.8->55.6  25.9->23.9  20.2->20.5  54.8->55.4
+  4  299->279  57.5->58.4  24.1->24.0  18.4->17.6  55.5->57.7
+  5  177->203  64.4->64.5  22.6->23.6  13.0->11.8  61.0->59.6
+  6  97->98  72.2->70.4  16.5->16.3  11.3->13.3  59.8->62.2
+  7  54->55  79.6->78.2  13.0->16.4  7.4->5.5  63.0->67.3
+  8  26->28  92.3->92.9  3.9->3.6  3.9->3.6  69.2->67.9
+  9  6->7  83.3->85.7  16.7->14.3  0.0->0.0  66.7->57.1
+ 10  4->3  100.0->100.0  0.0->0.0  0.0->0.0  75.0->66.7
+fixtures changing band 28 of 380 | largest 1x2 move per fixture: median 0.0141 max (0.0946, 'Newcastle', "Nott'm Forest") | over 5 points: 32
+stored upcoming fixtures, home/draw/away %
+  Aston Villa v Leeds: band 2->2  53.8->52.6 23.5->23.3 22.7->24.1
+  Spurs v Bournemouth: band 2->2  29.0->30.6 26.7->26.3 44.3->43.1
+  Ipswich v Brentford: band 4->4  21.1->20.2 26.1->26.1 52.8->53.8
+  Fulham v Brighton: band 3->3  23.0->23.4 27.9->25.8 49.1->50.8
+  Everton v Sunderland: band 2->2  53.8->52.6 23.5->23.3 22.7->24.1
+  Hull City v Liverpool: band 3->3  23.0->23.4 27.9->25.8 49.1->50.8
+  Newcastle v Man City: band 3->3  23.0->23.4 27.9->25.8 49.1->50.8
+  Coventry City v Chelsea: band 3->3  23.0->23.4 27.9->25.8 49.1->50.8
+  Man Utd v Nott'm Forest: band 1->1  45.2->37.5 24.3->27.4 30.5->35.1
+  Crystal Palace v Arsenal: band 6->6  13.4->15.6 18.4->18.1 68.2->66.3

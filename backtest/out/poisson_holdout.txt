@@ -1,0 +1,202 @@
+=== TASK 1 current grid. calibration: predicted%>actual%
+PRIMARY both teams >=10 earlier
+2020/21        24> 45 n=110    40> 42 n=62     49> 61 n=41     60> 51 n=41     74> 71 n=24  
+2021/22        27> 47 n=64     40> 54 n=56     50> 56 n=68     59> 61 n=64     75> 56 n=99  
+2022/23        26> 44 n=77     41> 45 n=56     50> 48 n=69     59> 66 n=61     77> 60 n=98  
+2023/24        30> 70 n=10     40> 62 n=24     50> 64 n=55     60> 63 n=68     78> 65 n=213 
+2024/25        27> 46 n=37     41> 58 n=52     50> 66 n=65     60> 51 n=84     76> 59 n=132 
+2026/27*       28> 45 n=31     40> 40 n=30     49> 59 n=27     60> 68 n=25     73> 50 n=28  
+TUNE           25> 46 n=261    40> 48 n=198    50> 56 n=233    60> 61 n=234    77> 62 n=434 
+HOLDOUT        28> 46 n=68     40> 51 n=82     50> 64 n=92     60> 55 n=109    75> 57 n=160 
+POOLED         26> 46 n=329    40> 49 n=280    50> 58 n=325    60> 59 n=343    76> 61 n=594 
+2020/21                            n= 278 exact=3.0287 floor= 1 3+=0.7381 HDA=1.0692  3+pred=0.407 act=0.496
+2021/22                            n= 351 exact=3.1038 floor= 0 3+=0.7598 HDA=1.0415  3+pred=0.530 act=0.547
+2022/23                            n= 361 exact=3.2060 floor= 0 3+=0.7252 HDA=1.0743  3+pred=0.523 act=0.529
+2023/24                            n= 370 exact=3.2487 floor= 0 3+=0.7172 HDA=1.0021  3+pred=0.666 act=0.646
+2024/25                            n= 370 exact=3.1443 floor= 0 3+=0.7324 HDA=1.0281  3+pred=0.580 act=0.570
+2026/27*                           n= 141 exact=3.1241 floor= 0 3+=0.7263 HDA=1.0912  3+pred=0.493 act=0.518
+TUNE                               n=1360 exact=3.1550 floor= 1 3+=0.7346 HDA=1.0452  3+pred=0.540 act=0.559
+HOLDOUT                            n= 511 exact=3.1387 floor= 0 3+=0.7307 HDA=1.0455  3+pred=0.556 act=0.556
+POOLED                             n=1871 exact=3.1506 floor= 1 3+=0.7336 HDA=1.0452  3+pred=0.544 act=0.558
+ALL PRICED
+2020/21        24> 46 n=123    40> 43 n=68     49> 59 n=54     60> 43 n=54     76> 61 n=69  
+2021/22        26> 45 n=73     40> 54 n=59     50> 56 n=70     59> 61 n=69     75> 54 n=106 
+2022/23        25> 43 n=83     41> 44 n=57     50> 48 n=71     60> 65 n=62     77> 62 n=105 
+2023/24        30> 73 n=11     40> 62 n=26     50> 64 n=56     60> 63 n=68     78> 65 n=218 
+2024/25        27> 46 n=37     41> 55 n=55     50> 66 n=68     60> 51 n=84     76> 59 n=135 
+2026/27*       28> 49 n=41     40> 42 n=33     49> 61 n=28     60> 68 n=25     73> 45 n=31  
+TUNE           25> 46 n=290    40> 49 n=210    50> 56 n=251    60> 58 n=253    77> 61 n=498 
+HOLDOUT        28> 47 n=78     40> 50 n=88     50> 65 n=96     60> 55 n=109    75> 57 n=166 
+POOLED         25> 46 n=368    40> 49 n=298    50> 59 n=347    60> 57 n=362    76> 60 n=664 
+2020/21                            n= 368 exact=3.3333 floor= 8 3+=0.8057 HDA=1.1676  3+pred=0.455 act=0.497
+2021/22                            n= 377 exact=3.1732 floor= 2 3+=0.7610 HDA=1.0407  3+pred=0.526 act=0.538
+2022/23                            n= 378 exact=3.2614 floor= 2 3+=0.7229 HDA=1.1421  3+pred=0.522 act=0.529
+2023/24                            n= 379 exact=3.2417 floor= 0 3+=0.7182 HDA=0.9975  3+pred=0.665 act=0.646
+2024/25                            n= 379 exact=3.1691 floor= 1 3+=0.7289 HDA=1.0286  3+pred=0.580 act=0.567
+2026/27*                           n= 158 exact=3.2764 floor= 2 3+=0.7523 HDA=1.1755  3+pred=0.482 act=0.519
+TUNE                               n=1502 exact=3.2519 floor=12 3+=0.7516 HDA=1.0864  3+pred=0.543 act=0.553
+HOLDOUT                            n= 537 exact=3.2007 floor= 3 3+=0.7358 HDA=1.0718  3+pred=0.551 act=0.553
+POOLED                             n=2039 exact=3.2384 floor=15 3+=0.7474 HDA=1.0826  3+pred=0.545 act=0.553
+=== TASK 2 holdout, primary
+current (10g, 0%)                  n= 511 exact=3.1387 floor= 0 3+=0.7307 HDA=1.0455  3+pred=0.556 act=0.556
+A (30, 0.0)                        n= 511 exact=3.0131 floor= 0 3+=0.6950 HDA=0.9971  3+pred=0.594 act=0.556
+B (10, 0.5)                        n= 511 exact=3.0153 floor= 0 3+=0.6906 HDA=1.0238  3+pred=0.563 act=0.556
+C (30, 0.3)                        n= 511 exact=2.9831 floor= 0 3+=0.6846 HDA=0.9988  3+pred=0.586 act=0.556
+  A (30, 0.0)      exact  diff=-0.1256 CI [-0.1769,-0.0771] beats=YES
+  A (30, 0.0)      3+     diff=-0.0357 CI [-0.0638,-0.0072] beats=YES
+  A (30, 0.0)      HDA    diff=-0.0485 CI [-0.0790,-0.0201] beats=YES
+  B (10, 0.5)      exact  diff=-0.1234 CI [-0.1634,-0.0844] beats=YES
+  B (10, 0.5)      3+     diff=-0.0401 CI [-0.0608,-0.0209] beats=YES
+  B (10, 0.5)      HDA    diff=-0.0218 CI [-0.0467,+0.0019] beats=NO
+  C (30, 0.3)      exact  diff=-0.1556 CI [-0.2097,-0.1045] beats=YES
+  C (30, 0.3)      3+     diff=-0.0461 CI [-0.0749,-0.0183] beats=YES
+  C (30, 0.3)      HDA    diff=-0.0467 CI [-0.0796,-0.0166] beats=YES
+2024/25 current (10g, 0%)          n= 370 exact=3.1443 floor= 0 3+=0.7324 HDA=1.0281  3+pred=0.580 act=0.570
+2024/25 A (30, 0.0)                n= 370 exact=3.0228 floor= 0 3+=0.7041 HDA=0.9881  3+pred=0.633 act=0.570
+2024/25 B (10, 0.5)                n= 370 exact=3.0172 floor= 0 3+=0.6892 HDA=1.0099  3+pred=0.577 act=0.570
+2024/25 C (30, 0.3)                n= 370 exact=2.9868 floor= 0 3+=0.6889 HDA=0.9881  3+pred=0.614 act=0.570
+2026/27* current (10g, 0%)         n= 141 exact=3.1241 floor= 0 3+=0.7263 HDA=1.0912  3+pred=0.493 act=0.518
+2026/27* A (30, 0.0)               n= 141 exact=2.9876 floor= 0 3+=0.6712 HDA=1.0207  3+pred=0.494 act=0.518
+2026/27* B (10, 0.5)               n= 141 exact=3.0104 floor= 0 3+=0.6942 HDA=1.0601  3+pred=0.526 act=0.518
+2026/27* C (30, 0.3)               n= 141 exact=2.9734 floor= 0 3+=0.6732 HDA=1.0269  3+pred=0.513 act=0.518
+calibration holdout
+current (10g   28> 46 n=68     40> 51 n=82     50> 64 n=92     60> 55 n=109    75> 57 n=160 
+A (30, 0.0)    32> 44 n=16     41> 37 n=59     51> 59 n=119    60> 58 n=135    73> 59 n=182 
+B (10, 0.5)    35> 33 n=3      42> 44 n=54     50> 56 n=167    60> 56 n=200    70> 61 n=87  
+C (30, 0.3)      -    n=0     41> 38 n=39     51> 54 n=146    60> 57 n=196    70> 61 n=130 
+=== TASK 3
+2021/22 n = 351 dropped 0
+   ELO bands            1.0885  floor hits 3  capped at 1%: 1.0098
+   market pre-closing   0.9359  floor hits 0  capped at 1%: 0.9359
+   market closing       0.9367  floor hits 0  capped at 1%: 0.9367
+   current (10g, 0%)    1.0415  floor hits 0  capped at 1%: 1.0415
+   A (30, 0.0)          0.9744  floor hits 0  capped at 1%: 0.9744
+   B (10, 0.5)          0.9958  floor hits 0  capped at 1%: 0.9958
+   C (30, 0.3)          0.9696  floor hits 0  capped at 1%: 0.9696
+     diff current (10g, 0%) minus ELO bands -0.0470 [-0.1701,+0.0573]
+     diff C (30, 0.3) minus ELO bands -0.1189 [-0.2415,-0.0213]
+     diff C (30, 0.3) minus market pre-closing +0.0337 [+0.0149,+0.0537]
+     diff ELO bands minus market pre-closing +0.1526 [+0.0565,+0.2740]
+2022/23 n = 361 dropped 0
+   ELO bands            1.0952  floor hits 3  capped at 1%: 1.0187
+   market pre-closing   0.9683  floor hits 0  capped at 1%: 0.9683
+   market closing       0.9647  floor hits 0  capped at 1%: 0.9647
+   current (10g, 0%)    1.0743  floor hits 0  capped at 1%: 1.0743
+   A (30, 0.0)          1.0099  floor hits 0  capped at 1%: 1.0099
+   B (10, 0.5)          1.0092  floor hits 0  capped at 1%: 1.0092
+   C (30, 0.3)          0.9887  floor hits 0  capped at 1%: 0.9887
+     diff current (10g, 0%) minus ELO bands -0.0209 [-0.1480,+0.0872]
+     diff C (30, 0.3) minus ELO bands -0.1065 [-0.2269,-0.0100]
+     diff C (30, 0.3) minus market pre-closing +0.0205 [+0.0019,+0.0387]
+     diff ELO bands minus market pre-closing +0.1269 [+0.0302,+0.2474]
+2023/24 n = 370 dropped 0
+   ELO bands            0.9698  floor hits 1  capped at 1%: 0.9449
+   market pre-closing   0.9123  floor hits 0  capped at 1%: 0.9123
+   market closing       0.9040  floor hits 0  capped at 1%: 0.9040
+   current (10g, 0%)    1.0021  floor hits 0  capped at 1%: 1.0021
+   A (30, 0.0)          0.9527  floor hits 0  capped at 1%: 0.9527
+   B (10, 0.5)          0.9777  floor hits 0  capped at 1%: 0.9777
+   C (30, 0.3)          0.9530  floor hits 0  capped at 1%: 0.9530
+     diff current (10g, 0%) minus ELO bands +0.0323 [-0.0462,+0.0904]
+     diff C (30, 0.3) minus ELO bands -0.0168 [-0.0923,+0.0294]
+     diff C (30, 0.3) minus market pre-closing +0.0407 [+0.0218,+0.0600]
+     diff ELO bands minus market pre-closing +0.0576 [+0.0128,+0.1295]
+2024/25 n = 370 dropped 0
+   ELO bands            1.0157  floor hits 1  capped at 1%: 0.9908
+   market pre-closing   0.9704  floor hits 0  capped at 1%: 0.9704
+   market closing       0.9669  floor hits 0  capped at 1%: 0.9669
+   current (10g, 0%)    1.0281  floor hits 0  capped at 1%: 1.0281
+   A (30, 0.0)          0.9881  floor hits 0  capped at 1%: 0.9881
+   B (10, 0.5)          1.0099  floor hits 0  capped at 1%: 1.0099
+   C (30, 0.3)          0.9881  floor hits 0  capped at 1%: 0.9881
+     diff current (10g, 0%) minus ELO bands +0.0124 [-0.0747,+0.0792]
+     diff C (30, 0.3) minus ELO bands -0.0275 [-0.1055,+0.0245]
+     diff C (30, 0.3) minus market pre-closing +0.0177 [+0.0026,+0.0329]
+     diff ELO bands minus market pre-closing +0.0452 [-0.0036,+0.1221]
+2026/27* n = 141 dropped 0
+   ELO bands            1.0418  floor hits 0  capped at 1%: 1.0418
+   market pre-closing   1.0324  floor hits 0  capped at 1%: 1.0324
+   market closing       1.0308  floor hits 0  capped at 1%: 1.0308
+   current (10g, 0%)    1.0912  floor hits 0  capped at 1%: 1.0912
+   A (30, 0.0)          1.0207  floor hits 0  capped at 1%: 1.0207
+   B (10, 0.5)          1.0601  floor hits 0  capped at 1%: 1.0601
+   C (30, 0.3)          1.0269  floor hits 0  capped at 1%: 1.0269
+     diff current (10g, 0%) minus ELO bands +0.0494 [-0.0126,+0.1150]
+     diff C (30, 0.3) minus ELO bands -0.0149 [-0.0473,+0.0170]
+     diff C (30, 0.3) minus market pre-closing -0.0054 [-0.0455,+0.0309]
+     diff ELO bands minus market pre-closing +0.0095 [-0.0176,+0.0348]
+TUNE ex 2020/21 n = 1082 dropped 0
+   ELO bands            1.0502  floor hits 7  capped at 1%: 0.9906
+   market pre-closing   0.9386  floor hits 0  capped at 1%: 0.9386
+   market closing       0.9349  floor hits 0  capped at 1%: 0.9349
+   current (10g, 0%)    1.0390  floor hits 0  capped at 1%: 1.0390
+   A (30, 0.0)          0.9788  floor hits 0  capped at 1%: 0.9788
+   B (10, 0.5)          0.9941  floor hits 0  capped at 1%: 0.9941
+   C (30, 0.3)          0.9703  floor hits 0  capped at 1%: 0.9703
+     diff current (10g, 0%) minus ELO bands -0.0112 [-0.0739,+0.0448]
+     diff C (30, 0.3) minus ELO bands -0.0798 [-0.1397,-0.0287]
+     diff C (30, 0.3) minus market pre-closing +0.0317 [+0.0205,+0.0430]
+     diff ELO bands minus market pre-closing +0.1115 [+0.0614,+0.1714]
+HOLDOUT n = 511 dropped 0
+   ELO bands            1.0229  floor hits 1  capped at 1%: 1.0049
+   market pre-closing   0.9875  floor hits 0  capped at 1%: 0.9875
+   market closing       0.9845  floor hits 0  capped at 1%: 0.9845
+   current (10g, 0%)    1.0455  floor hits 0  capped at 1%: 1.0455
+   A (30, 0.0)          0.9971  floor hits 0  capped at 1%: 0.9971
+   B (10, 0.5)          1.0238  floor hits 0  capped at 1%: 1.0238
+   C (30, 0.3)          0.9988  floor hits 0  capped at 1%: 0.9988
+     diff current (10g, 0%) minus ELO bands +0.0226 [-0.0418,+0.0730]
+     diff C (30, 0.3) minus ELO bands -0.0240 [-0.0806,+0.0141]
+     diff C (30, 0.3) minus market pre-closing +0.0113 [-0.0039,+0.0260]
+     diff ELO bands minus market pre-closing +0.0354 [-0.0009,+0.0902]
+=== TASK 4
+a team with 1-9 earlier|current (  n=  52 exact=4.0171 floor= 4 3+=0.7395 HDA=1.4987  3+pred=0.509 act=0.500
+a team with 1-9 earlier|C (30, 0.  n=  52 exact=3.1274 floor= 0 3+=0.7095 HDA=0.9840  3+pred=0.497 act=0.500
+a team with 10-29 earlier|current ( n= 115 exact=3.0833 floor= 0 3+=0.7629 HDA=1.0009  3+pred=0.538 act=0.530
+a team with 10-29 earlier|C (30, 0. n= 115 exact=2.9045 floor= 0 3+=0.7005 HDA=0.9272  3+pred=0.553 act=0.530
+both teams 30+|current (           n= 967 exact=3.1998 floor= 0 3+=0.7302 HDA=1.0435  3+pred=0.578 act=0.580
+both teams 30+|C (30, 0.           n= 967 exact=3.0260 floor= 0 3+=0.6701 HDA=0.9755  3+pred=0.552 act=0.580
+returner in its first 10 back|current ( n=  30 exact=3.3576 floor= 0 3+=0.7888 HDA=0.8424  3+pred=0.525 act=0.800
+returner in its first 10 back|C (30, 0. n=  30 exact=3.1707 floor= 0 3+=0.7789 HDA=0.7999  3+pred=0.435 act=0.800
+returner, games 11+|current (      n=  82 exact=3.1356 floor= 0 3+=0.7572 HDA=1.0005  3+pred=0.631 act=0.598
+returner, games 11+|C (30, 0.      n=  82 exact=2.9378 floor= 0 3+=0.6664 HDA=0.9281  3+pred=0.579 act=0.598
+both 30+, no returner|current (    n= 863 exact=3.2017 floor= 0 3+=0.7254 HDA=1.0582  3+pred=0.575 act=0.572
+both 30+, no returner|C (30, 0.    n= 863 exact=3.0300 floor= 0 3+=0.6673 HDA=0.9877  3+pred=0.553 act=0.572
+TUNE ex 2020/21 ^^^
+  team-games new team 1-29 earlier  current ( n=174 scored pred 1.00 act 0.96 | conceded pred 1.92 act 1.89
+  team-games new team 1-29 earlier  C (30, 0. n=174 scored pred 1.06 act 0.96 | conceded pred 1.79 act 1.89
+     teams {'Brentford': 29, 'Norwich': 29, 'Watford': 29, 'Bournemouth': 29, "Nott'm Forest": 29, 'Luton': 29}
+  team-games returner first 10      current ( n=30 scored pred 0.84 act 1.03 | conceded pred 2.02 act 2.47
+  team-games returner first 10      C (30, 0. n=30 scored pred 0.92 act 1.03 | conceded pred 1.51 act 2.47
+     teams {'Fulham': 10, 'Burnley': 10, 'Sheffield Utd': 10}
+  team-games returner 11+           current ( n=84 scored pred 1.20 act 1.19 | conceded pred 2.28 act 1.92
+  team-games returner 11+           C (30, 0. n=84 scored pred 1.17 act 1.19 | conceded pred 1.87 act 1.92
+     teams {'Fulham': 28, 'Burnley': 28, 'Sheffield Utd': 28}
+a team with 1-9 earlier|current (  n=  26 exact=4.4179 floor= 3 3+=0.8351 HDA=1.5893  3+pred=0.443 act=0.500
+a team with 1-9 earlier|C (30, 0.  n=  26 exact=3.0642 floor= 0 3+=0.7581 HDA=1.0842  3+pred=0.463 act=0.500
+a team with 10-29 earlier|current ( n=  32 exact=3.2780 floor= 0 3+=0.6118 HDA=1.1602  3+pred=0.573 act=0.562
+a team with 10-29 earlier|C (30, 0. n=  32 exact=3.0656 floor= 0 3+=0.6644 HDA=0.9586  3+pred=0.557 act=0.562
+both teams 30+|current (           n= 479 exact=3.1294 floor= 0 3+=0.7387 HDA=1.0378  3+pred=0.555 act=0.555
+both teams 30+|C (30, 0.           n= 479 exact=2.9776 floor= 0 3+=0.6859 HDA=1.0015  3+pred=0.588 act=0.555
+returner in its first 10 back|current ( n=  29 exact=3.0424 floor= 0 3+=0.8115 HDA=0.8544  3+pred=0.649 act=0.586
+returner in its first 10 back|C (30, 0. n=  29 exact=2.7909 floor= 0 3+=0.6747 HDA=0.8791  3+pred=0.587 act=0.586
+returner, games 11+|current (      n=  61 exact=2.9082 floor= 0 3+=0.6666 HDA=0.7275  3+pred=0.582 act=0.639
+returner, games 11+|C (30, 0.      n=  61 exact=2.8543 floor= 0 3+=0.6425 HDA=0.7268  3+pred=0.625 act=0.639
+both 30+, no returner|current (    n= 394 exact=3.1651 floor= 0 3+=0.7456 HDA=1.1035  3+pred=0.544 act=0.538
+both 30+, no returner|C (30, 0.    n= 394 exact=3.0052 floor= 0 3+=0.6942 HDA=1.0562  3+pred=0.582 act=0.538
+HOLDOUT ^^^
+  team-games new team 1-29 earlier  current ( n=59 scored pred 1.03 act 1.14 | conceded pred 1.83 act 1.83
+  team-games new team 1-29 earlier  C (30, 0. n=59 scored pred 1.11 act 1.14 | conceded pred 1.66 act 1.83
+     teams {'Ipswich': 29, 'Coventry City': 15, 'Hull City': 15}
+  team-games returner first 10      current ( n=30 scored pred 1.22 act 1.20 | conceded pred 2.25 act 1.90
+  team-games returner first 10      C (30, 0. n=30 scored pred 1.20 act 1.20 | conceded pred 1.86 act 1.90
+     teams {'Southampton': 10, 'Leicester': 10, 'Ipswich': 10}
+  team-games returner 11+           current ( n=62 scored pred 0.81 act 0.66 | conceded pred 2.29 act 2.32
+  team-games returner 11+           C (30, 0. n=62 scored pred 1.13 act 0.66 | conceded pred 2.10 act 2.32
+     teams {'Southampton': 28, 'Leicester': 28, 'Ipswich': 6}
+no-history games not priceable: {'2020/21': 12, '2021/22': 3, '2022/23': 2, '2023/24': 1, '2024/25': 1, '2026/27*': 2}
+=== CROSS-CHECK on matches_data.json records (dates corrected, dups and gaps kept)
+json >=10      26> 48 n=345    40> 48 n=261    50> 55 n=308    60> 62 n=324    76> 61 n=554 
+json >=10                          n=1792 exact=3.1519 floor= 1 3+=0.7375 HDA=1.0483  3+pred=0.539 act=0.556
+json all       25> 48 n=385    40> 48 n=278    50> 55 n=330    60> 60 n=344    77> 60 n=623 
+json all                           n=1960 exact=3.2442 floor=15 3+=0.7511 HDA=1.0878  3+pred=0.540 act=0.552

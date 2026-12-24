@@ -1,0 +1,11 @@
+season    in CSV  missing  duplicate  swapped_date
+2020/21      380        1          0             6
+2021/22      380        1          0             3
+2022/23      380        0          0            11
+2023/24      380       25          0             0
+2024/25      380       51         15             0
+2025/26      380        2          0             0
+2026/27*     160        1          0             0
+totals {'missing': 81, 'duplicate': 15, 'swapped_date': 20}
+current grid replayed on the file as stored (true dates, duplicates counted), both teams >=10 earlier
+file           26> 49 n=346    40> 47 n=264    50> 55 n=312    60> 62 n=326    76> 60 n=559 

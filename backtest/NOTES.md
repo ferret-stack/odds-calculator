@@ -583,3 +583,162 @@ Descriptive observations (decide nothing):
 
 - The 2025/26 holdout has not been looked at, by design.
 - The E0 goal-rate lag and the a > 1 pattern are not investigated.
+
+
+## 11. Premier League Poisson grid: goals calibration, window, shrinkage (added 2026-12-24)
+
+### Disclosure: 2025/26
+
+- A separate chat run on 24 Dec 2026 already scored PL 2025/26 for the
+  current Poisson grid and for a 30-game, 20%-shrinkage version. Treat
+  2025/26 as **seen** for PL Poisson window/shrinkage tests. That run did not
+  touch lower-league data.
+- In the run below, 2025/26 was **history only** (user's decision,
+  2026-12-24): its results feed windows, league mean, ELO and bands; no
+  2025/26 prediction was scored or reported and its odds were not read.
+  `poisson_replay.py` opens the flat `docs/historical/2026.csv` directly for
+  this, bypassing the guard in `data.py`, which is unchanged.
+- 2024/25 and 2026/27 to 2026-12-24 are now also **seen** for PL Poisson
+  window/shrinkage tests.
+- No lower-league file was read. Sections 8-10 still stand on that point.
+
+### Method
+
+Question: is `calculate_poisson` overconfident on goal totals, and does a
+longer window or shrinkage fix it? Rules were fixed before scoring:
+`backtest/out/poisson_plan.md`. The replay matched production cell for cell
+on 149 sampled games. Source is the CSVs, not `matches_data.json` (section 12).
+Tune = 2020/21-2023/24; holdout = 2024/25 + 2026/27 to date (160 games).
+Population: both teams have at least 10 earlier games.
+
+Scripts, run from this branch with 2026/27 data taken from a `main` checkout:
+
+    export ODDS_LIVE_ROOT=/path/to/main/checkout
+    python3 backtest/poisson_verify.py
+    python3 backtest/poisson_tune.py
+    python3 backtest/poisson_holdout.py
+
+Outputs: `backtest/out/poisson_{tune,holdout}.txt`, `poisson_chosen.json`.
+2026/27 figures will move as that season's file grows.
+
+### Result
+
+Current grid, all scored seasons (1,871 games), P(3+ goals):
+
+| predicted | games | mean predicted | actual |
+|---|---|---|---|
+| under 35% | 329 | 26% | 46% |
+| 35-45% | 280 | 40% | 49% |
+| 45-55% | 325 | 50% | 58% |
+| 55-65% | 343 | 60% | 59% |
+| 65%+ | 594 | 76% | 61% |
+
+Overconfident at both ends. Replayed on `matches_data.json` as stored:
+26% -> 49% (346) and 76% -> 60% (559), against 348 and 562 games in the
+earlier rebuild. The last few games were not traced.
+
+Holdout, 511 games, log loss. YES = lower than the current grid with a 95%
+date-clustered bootstrap CI wholly below zero.
+
+| version | exact score | 3+ goals | H/D/A | beats current (exact / 3+ / HDA) |
+|---|---|---|---|---|
+| current: 10 games, 0% | 3.139 | 0.731 | 1.046 | - |
+| A: 30 games, 0% | 3.013 | 0.695 | 0.997 | YES / YES / YES |
+| B: 10 games, 50% | 3.015 | 0.691 | 1.024 | YES / YES / NO |
+| C: 30 games, 30% (tune choice) | 2.983 | 0.685 | 0.999 | YES / YES / YES |
+
+H/D/A on the same 511 games: ELO bands 1.023, market pre-closing 0.988,
+market closing 0.985. C against ELO (-0.024, CI -0.081 to +0.014) and C
+against the pre-closing market (+0.011, CI -0.004 to +0.026) are both
+inconclusive on the holdout; on 2021/22-2023/24 C is clearly worse than the
+market (+0.032, CI +0.021 to +0.043).
+
+- C is still weak on totals: 0.685 against 0.693 for a coin flip and 0.687 for
+  quoting the holdout's own 56% rate. Its 65%+ games still run hot (70%
+  predicted, 61% actual, 130 games).
+- Teams with under 10 earlier games are where the current grid is worst
+  (exact-score loss 4.02 on 52 tune games, 4.42 on 26 holdout games; C 3.13
+  and 3.06). Returning relegated teams showed no stable pattern.
+- Production was not changed.
+
+
+## 12. Faults in `data/matches_data.json` and their effect on ELO (added 2026-12-24)
+
+Compared with the CSVs, using `main`'s file on 2026-12-24 (2,374 scored
+records, plus one scoreless "Season v Start" scrape artefact). Every score
+that is present agrees. Full list: `backtest/out/matches_data_faults.csv`.
+
+| season | games in CSV | missing | duplicated | day/month swapped |
+|---|---|---|---|---|
+| 2020/21 | 380 | 1 | 0 | 6 |
+| 2021/22 | 380 | 1 | 0 | 3 |
+| 2022/23 | 380 | 0 | 0 | 11 |
+| 2023/24 | 380 | 25 | 0 | 0 |
+| 2024/25 | 380 | 51 | 15 | 0 |
+| 2025/26 | 380 | 2 | 0 | 0 |
+| 2026/27 to date | 160 | 1 | 0 | 0 |
+| **total** | 2,440 | **81** | **15** | **20** |
+
+The one missing 2026/27 game is Leeds 4-1 Newcastle, 2026-09-14.
+
+### Effect (reported, not fixed)
+
+`elo_impact.py` replays production's chain. Its baseline reproduces
+`current_elo.json` and `elo_bands.json` (card averages aside) exactly.
+Output: `backtest/out/elo_impact.txt`.
+
+ELO changes if all three faults were corrected (missing and duplicate columns
+are each fault alone, so they need not sum to the total):
+
+| club | now | corrected | change | missing games alone | duplicates alone | rank of 20 |
+|---|---|---|---|---|---|---|
+| Arsenal | 2,017 | 2,017 | +0 | -2 | +0 | 1 -> 1 |
+| Man City | 1,978 | 1,983 | +5 | +4 | +2 | 2 -> 2 |
+| Liverpool | 1,896 | 1,901 | +5 | +5 | -1 | 3 -> 3 |
+| Brighton | 1,873 | 1,875 | +2 | +2 | +0 | 4 -> 4 |
+| Aston Villa | 1,867 | 1,866 | -1 | -1 | +0 | 5 -> 5 |
+| Brentford | 1,853 | 1,850 | -3 | -2 | -1 | 6 -> 6 |
+| Newcastle | 1,850 | 1,837 | -13 | -13 | +0 | 7 -> 7 |
+| Bournemouth | 1,824 | 1,832 | +8 | +9 | +0 | 8 -> 8 |
+| Chelsea | 1,811 | 1,813 | +2 | +2 | -1 | 9 -> 10 |
+| Leeds | 1,802 | 1,814 | +12 | +13 | +1 | 10 -> 9 |
+| Man Utd | 1,796 | 1,792 | -4 | -3 | -1 | 11 -> 12 |
+| Nott'm Forest | 1,791 | 1,794 | +3 | +3 | -2 | 12 -> 11 |
+| Everton | 1,770 | 1,768 | -2 | -1 | -1 | 13 -> 13 |
+| Spurs | 1,769 | 1,765 | -4 | -3 | +0 | 14 -> 15 |
+| Fulham | 1,766 | 1,767 | +1 | +1 | -1 | 15 -> 14 |
+| Hull City | 1,753 | 1,752 | -1 | +0 | +1 | 16 -> 16 |
+| Crystal Palace | 1,732 | 1,734 | +2 | +1 | +0 | 17 -> 17 |
+| Sunderland | 1,711 | 1,714 | +3 | +3 | -1 | 18 -> 18 |
+| Coventry City | 1,674 | 1,674 | +0 | +0 | +0 | 19 -> 19 |
+| Ipswich | 1,660 | 1,660 | +0 | +0 | +1 | 20 -> 20 |
+
+- **Swapped dates: no effect.** The chain runs in `match_id` order and never
+  reads the date. They matter only to anything that sorts by date.
+- **Missing games do almost all of it.** Leeds v Newcastle alone is worth +12
+  to Leeds and -8 to Newcastle.
+- **Bands:** corrected 1x2 rates move by up to 2 points in bands 1-6 and up to
+  3.4 in band 7 (55 games). `elo_bands.json` therefore does change.
+
+| band | games now -> corrected | stronger win % | draw % | weaker win % | over 2.5 % |
+|---|---|---|---|---|---|
+| 1 | 713 -> 741 | 40.5 -> 39.7 | 25.4 -> 26.3 | 34.1 -> 34.0 | 54.8 -> 54.4 |
+| 2 | 566 -> 593 | 49.1 -> 47.9 | 25.1 -> 24.8 | 25.8 -> 27.3 | 51.1 -> 50.6 |
+| 3 | 420 -> 419 | 53.8 -> 55.6 | 25.9 -> 23.9 | 20.2 -> 20.5 | 54.8 -> 55.4 |
+| 4 | 299 -> 279 | 57.5 -> 58.4 | 24.1 -> 24.0 | 18.4 -> 17.6 | 55.5 -> 57.7 |
+| 5 | 177 -> 203 | 64.4 -> 64.5 | 22.6 -> 23.6 | 13.0 -> 11.8 | 61.0 -> 59.6 |
+| 6 | 97 -> 98 | 72.2 -> 70.4 | 16.5 -> 16.3 | 11.3 -> 13.3 | 59.8 -> 62.2 |
+| 7 | 54 -> 55 | 79.6 -> 78.2 | 13.0 -> 16.4 | 7.4 -> 5.5 | 63.0 -> 67.3 |
+| 8 | 26 -> 28 | 92.3 -> 92.9 | 3.9 -> 3.6 | 3.9 -> 3.6 | 69.2 -> 67.9 |
+| 9 | 6 -> 7 | 83.3 -> 85.7 | 16.7 -> 14.3 | 0.0 -> 0.0 | 66.7 -> 57.1 |
+| 10 | 4 -> 3 | 100.0 -> 100.0 | 0.0 -> 0.0 | 0.0 -> 0.0 | 75.0 -> 66.7 |
+
+- **Prices:** of 380 possible fixtures between current clubs, 28 would change
+  band. The largest 1x2 move per fixture is 1.4 points at the median; 32 move
+  by more than 5. Among the stored upcoming fixtures the biggest is Man Utd v
+  Nott'm Forest: home 45.2% -> 37.5%.
+- **Separate finding, not one of these faults:** the 2026/27 promoted clubs
+  were seeded at 1,685 on 2026-08-15 from data ending 2026-05-19, before the
+  last round of 2025/26. The same rule with that round included gives 1,689.
+  Effect today: Hull City, Coventry City and Ipswich +3; Aston Villa,
+  Newcastle and Leeds +1.
