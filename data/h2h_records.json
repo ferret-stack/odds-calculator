@@ -15,14 +15,6 @@
     "last_result": "Liverpool 0-1 Arsenal",
     "last_date": "2026-11-01"
   },
-  "Arsenal_Brentford": {
-    "total_games": 10,
-    "Arsenal_wins": 5,
-    "Brentford_wins": 1,
-    "draws": 4,
-    "last_result": "Brentford 1-1 Arsenal",
-    "last_date": "2026-12-02"
-  },
   "Arsenal_Brighton": {
     "total_games": 13,
     "Arsenal_wins": 7,
@@ -39,13 +31,13 @@
     "last_result": "Aston Villa 0-1 Arsenal",
     "last_date": "2026-08-31"
   },
-  "Arsenal_Bournemouth": {
-    "total_games": 9,
-    "Arsenal_wins": 6,
-    "Bournemouth_wins": 3,
-    "draws": 0,
-    "last_result": "Arsenal 4-1 Bournemouth",
-    "last_date": "2026-12-13"
+  "Arsenal_Brentford": {
+    "total_games": 10,
+    "Arsenal_wins": 5,
+    "Brentford_wins": 1,
+    "draws": 4,
+    "last_result": "Brentford 1-1 Arsenal",
+    "last_date": "2026-12-02"
   },
   "Arsenal_Newcastle": {
     "total_games": 12,
@@ -55,6 +47,14 @@
     "last_result": "Newcastle 2-2 Arsenal",
     "last_date": "2026-11-21"
   },
+  "Arsenal_Bournemouth": {
+    "total_games": 9,
+    "Arsenal_wins": 6,
+    "Bournemouth_wins": 3,
+    "draws": 0,
+    "last_result": "Arsenal 4-1 Bournemouth",
+    "last_date": "2026-12-13"
+  },
   "Arsenal_Chelsea": {
     "total_games": 13,
     "Arsenal_wins": 8,
@@ -62,14 +62,6 @@
     "draws": 4,
     "last_result": "Arsenal 2-1 Chelsea",
     "last_date": "2026-09-06"
-  },
-  "Arsenal_Man Utd": {
-    "total_games": 14,
-    "Arsenal_wins": 8,
-    "Man Utd_wins": 3,
-    "draws": 3,
-    "last_result": "Arsenal 3-2 Man Utd",
-    "last_date": "2026-12-20"
   },
   "Arsenal_Leeds": {
     "total_games": 9,
@@ -79,6 +71,14 @@
     "last_result": "Arsenal 2-1 Leeds",
     "last_date": "2026-10-10"
   },
+  "Arsenal_Man Utd": {
+    "total_games": 14,
+    "Arsenal_wins": 8,
+    "Man Utd_wins": 3,
+    "draws": 3,
+    "last_result": "Arsenal 3-2 Man Utd",
+    "last_date": "2026-12-20"
+  },
   "Arsenal_Nott'm Forest": {
     "total_games": 9,
     "Arsenal_wins": 6,
@@ -86,14 +86,6 @@
     "draws": 2,
     "last_result": "Nott'm Forest 0-1 Arsenal",
     "last_date": "2026-10-18"
-  },
-  "Arsenal_Fulham": {
-    "total_games": 10,
-    "Arsenal_wins": 6,
-    "Fulham_wins": 1,
-    "draws": 3,
-    "last_result": "Arsenal 3-0 Fulham",
-    "last_date": "2026-05-02"
   },
   "Arsenal_Everton": {
     "total_games": 13,
@@ -110,6 +102,14 @@
     "draws": 2,
     "last_result": "Spurs 1-1 Arsenal",
     "last_date": "2026-12-06"
+  },
+  "Arsenal_Fulham": {
+    "total_games": 10,
+    "Arsenal_wins": 6,
+    "Fulham_wins": 1,
+    "draws": 3,
+    "last_result": "Arsenal 3-0 Fulham",
+    "last_date": "2026-05-02"
   },
   "Arsenal_Hull City": {
     "total_games": 1,
@@ -128,12 +128,12 @@
     "last_date": "2026-05-10"
   },
   "Arsenal_Crystal Palace": {
-    "total_games": 11,
+    "total_games": 12,
     "Arsenal_wins": 8,
     "Crystal Palace_wins": 1,
-    "draws": 2,
-    "last_result": "Crystal Palace 1-2 Arsenal",
-    "last_date": "2026-05-24"
+    "draws": 3,
+    "last_result": "Crystal Palace 1-1 Arsenal",
+    "last_date": "2026-12-27"
   },
   "Arsenal_Sunderland": {
     "total_games": 3,
@@ -239,14 +239,6 @@
     "last_result": "Liverpool 0-3 Man City",
     "last_date": "2026-10-11"
   },
-  "Brentford_Man City": {
-    "total_games": 11,
-    "Brentford_wins": 2,
-    "Man City_wins": 7,
-    "draws": 2,
-    "last_result": "Brentford 1-1 Man City",
-    "last_date": "2026-12-05"
-  },
   "Brighton_Man City": {
     "total_games": 13,
     "Brighton_wins": 5,
@@ -263,6 +255,22 @@
     "last_result": "Aston Villa 2-1 Man City",
     "last_date": "2026-10-24"
   },
+  "Brentford_Man City": {
+    "total_games": 11,
+    "Brentford_wins": 2,
+    "Man City_wins": 7,
+    "draws": 2,
+    "last_result": "Brentford 1-1 Man City",
+    "last_date": "2026-12-05"
+  },
+  "Man City_Newcastle": {
+    "total_games": 13,
+    "Man City_wins": 10,
+    "Newcastle_wins": 1,
+    "draws": 2,
+    "last_result": "Newcastle 1-2 Man City",
+    "last_date": "2026-12-26"
+  },
   "Bournemouth_Man City": {
     "total_games": 9,
     "Bournemouth_wins": 0,
@@ -270,14 +278,6 @@
     "draws": 1,
     "last_result": "Man City 2-1 Bournemouth",
     "last_date": "2026-08-23"
-  },
-  "Man City_Newcastle": {
-    "total_games": 12,
-    "Man City_wins": 9,
-    "Newcastle_wins": 1,
-    "draws": 2,
-    "last_result": "Man City 2-1 Newcastle",
-    "last_date": "2026-02-21"
   },
   "Chelsea_Man City": {
     "total_games": 13,
@@ -287,14 +287,6 @@
     "last_result": "Man City 3-3 Chelsea",
     "last_date": "2026-12-12"
   },
-  "Man City_Man Utd": {
-    "total_games": 13,
-    "Man City_wins": 7,
-    "Man Utd_wins": 4,
-    "draws": 2,
-    "last_result": "Man Utd 0-1 Man City",
-    "last_date": "2026-09-13"
-  },
   "Leeds_Man City": {
     "total_games": 9,
     "Leeds_wins": 1,
@@ -303,6 +295,14 @@
     "last_result": "Man City 2-0 Leeds",
     "last_date": "2026-12-02"
   },
+  "Man City_Man Utd": {
+    "total_games": 13,
+    "Man City_wins": 7,
+    "Man Utd_wins": 4,
+    "draws": 2,
+    "last_result": "Man Utd 0-1 Man City",
+    "last_date": "2026-09-13"
+  },
   "Man City_Nott'm Forest": {
     "total_games": 9,
     "Man City_wins": 4,
@@ -310,14 +310,6 @@
     "draws": 2,
     "last_result": "Nott'm Forest 3-1 Man City",
     "last_date": "2026-11-07"
-  },
-  "Fulham_Man City": {
-    "total_games": 11,
-    "Fulham_wins": 0,
-    "Man City_wins": 10,
-    "draws": 1,
-    "last_result": "Man City 1-1 Fulham",
-    "last_date": "2026-11-21"
   },
   "Everton_Man City": {
     "total_games": 12,
@@ -334,6 +326,14 @@
     "draws": 2,
     "last_result": "Spurs 2-2 Man City",
     "last_date": "2026-02-01"
+  },
+  "Fulham_Man City": {
+    "total_games": 11,
+    "Fulham_wins": 0,
+    "Man City_wins": 10,
+    "draws": 1,
+    "last_result": "Man City 1-1 Fulham",
+    "last_date": "2026-11-21"
   },
   "Hull City_Man City": {
     "total_games": 1,
@@ -455,14 +455,6 @@
     "last_result": "Southampton 0-0 Man City",
     "last_date": "2025-05-10"
   },
-  "Brentford_Liverpool": {
-    "total_games": 10,
-    "Brentford_wins": 2,
-    "Liverpool_wins": 6,
-    "draws": 2,
-    "last_result": "Brentford 1-2 Liverpool",
-    "last_date": "2026-10-17"
-  },
   "Brighton_Liverpool": {
     "total_games": 12,
     "Brighton_wins": 4,
@@ -479,13 +471,13 @@
     "last_result": "Aston Villa 4-2 Liverpool",
     "last_date": "2026-05-15"
   },
-  "Bournemouth_Liverpool": {
-    "total_games": 8,
-    "Bournemouth_wins": 2,
+  "Brentford_Liverpool": {
+    "total_games": 10,
+    "Brentford_wins": 2,
     "Liverpool_wins": 6,
-    "draws": 0,
-    "last_result": "Bournemouth 0-1 Liverpool",
-    "last_date": "2026-09-20"
+    "draws": 2,
+    "last_result": "Brentford 1-2 Liverpool",
+    "last_date": "2026-10-17"
   },
   "Liverpool_Newcastle": {
     "total_games": 13,
@@ -495,6 +487,14 @@
     "last_result": "Newcastle 2-2 Liverpool",
     "last_date": "2026-08-23"
   },
+  "Bournemouth_Liverpool": {
+    "total_games": 8,
+    "Bournemouth_wins": 2,
+    "Liverpool_wins": 6,
+    "draws": 0,
+    "last_result": "Bournemouth 0-1 Liverpool",
+    "last_date": "2026-09-20"
+  },
   "Chelsea_Liverpool": {
     "total_games": 13,
     "Chelsea_wins": 4,
@@ -502,14 +502,6 @@
     "draws": 6,
     "last_result": "Chelsea 3-0 Liverpool",
     "last_date": "2026-12-05"
-  },
-  "Liverpool_Man Utd": {
-    "total_games": 13,
-    "Liverpool_wins": 6,
-    "Man Utd_wins": 3,
-    "draws": 4,
-    "last_result": "Liverpool 4-0 Man Utd",
-    "last_date": "2026-11-22"
   },
   "Leeds_Liverpool": {
     "total_games": 9,
@@ -519,6 +511,14 @@
     "last_result": "Liverpool 0-0 Leeds",
     "last_date": "2026-12-12"
   },
+  "Liverpool_Man Utd": {
+    "total_games": 13,
+    "Liverpool_wins": 6,
+    "Man Utd_wins": 3,
+    "draws": 4,
+    "last_result": "Liverpool 4-0 Man Utd",
+    "last_date": "2026-11-22"
+  },
   "Liverpool_Nott'm Forest": {
     "total_games": 9,
     "Liverpool_wins": 4,
@@ -526,14 +526,6 @@
     "draws": 2,
     "last_result": "Liverpool 2-2 Nott'm Forest",
     "last_date": "2026-08-29"
-  },
-  "Fulham_Liverpool": {
-    "total_games": 11,
-    "Fulham_wins": 2,
-    "Liverpool_wins": 4,
-    "draws": 5,
-    "last_result": "Liverpool 0-0 Fulham",
-    "last_date": "2026-09-12"
   },
   "Everton_Liverpool": {
     "total_games": 11,
@@ -550,6 +542,22 @@
     "draws": 3,
     "last_result": "Liverpool 2-1 Spurs",
     "last_date": "2026-12-19"
+  },
+  "Fulham_Liverpool": {
+    "total_games": 11,
+    "Fulham_wins": 2,
+    "Liverpool_wins": 4,
+    "draws": 5,
+    "last_result": "Liverpool 0-0 Fulham",
+    "last_date": "2026-09-12"
+  },
+  "Hull City_Liverpool": {
+    "total_games": 1,
+    "Hull City_wins": 0,
+    "Liverpool_wins": 0,
+    "draws": 1,
+    "last_result": "Hull City 1-1 Liverpool",
+    "last_date": "2026-12-26"
   },
   "Liverpool_West Ham": {
     "total_games": 11,
@@ -655,198 +663,6 @@
     "last_result": "Liverpool 3-1 Southampton",
     "last_date": "2025-03-08"
   },
-  "Brentford_Brighton": {
-    "total_games": 11,
-    "Brentford_wins": 2,
-    "Brighton_wins": 6,
-    "draws": 3,
-    "last_result": "Brighton 2-0 Brentford",
-    "last_date": "2026-11-08"
-  },
-  "Aston Villa_Brentford": {
-    "total_games": 11,
-    "Aston Villa_wins": 4,
-    "Brentford_wins": 3,
-    "draws": 4,
-    "last_result": "Aston Villa 2-2 Brentford",
-    "last_date": "2026-10-10"
-  },
-  "Bournemouth_Brentford": {
-    "total_games": 10,
-    "Bournemouth_wins": 0,
-    "Brentford_wins": 6,
-    "draws": 4,
-    "last_result": "Bournemouth 2-2 Brentford",
-    "last_date": "2026-09-12"
-  },
-  "Brentford_Newcastle": {
-    "total_games": 11,
-    "Brentford_wins": 3,
-    "Newcastle_wins": 7,
-    "draws": 1,
-    "last_result": "Brentford 1-4 Newcastle",
-    "last_date": "2026-12-19"
-  },
-  "Brentford_Chelsea": {
-    "total_games": 11,
-    "Brentford_wins": 4,
-    "Chelsea_wins": 3,
-    "draws": 4,
-    "last_result": "Brentford 3-0 Chelsea",
-    "last_date": "2026-09-18"
-  },
-  "Brentford_Man Utd": {
-    "total_games": 11,
-    "Brentford_wins": 4,
-    "Man Utd_wins": 6,
-    "draws": 1,
-    "last_result": "Man Utd 0-4 Brentford",
-    "last_date": "2026-11-28"
-  },
-  "Brentford_Leeds": {
-    "total_games": 7,
-    "Brentford_wins": 1,
-    "Leeds_wins": 1,
-    "draws": 5,
-    "last_result": "Leeds 1-1 Brentford",
-    "last_date": "2026-08-30"
-  },
-  "Brentford_Nott'm Forest": {
-    "total_games": 8,
-    "Brentford_wins": 4,
-    "Nott'm Forest_wins": 3,
-    "draws": 1,
-    "last_result": "Brentford 2-0 Nott'm Forest",
-    "last_date": "2026-10-31"
-  },
-  "Brentford_Fulham": {
-    "total_games": 8,
-    "Brentford_wins": 3,
-    "Fulham_wins": 3,
-    "draws": 2,
-    "last_result": "Fulham 0-2 Brentford",
-    "last_date": "2026-12-12"
-  },
-  "Brentford_Everton": {
-    "total_games": 8,
-    "Brentford_wins": 3,
-    "Everton_wins": 2,
-    "draws": 3,
-    "last_result": "Brentford 4-0 Everton",
-    "last_date": "2026-11-23"
-  },
-  "Brentford_Spurs": {
-    "total_games": 11,
-    "Brentford_wins": 2,
-    "Spurs_wins": 5,
-    "draws": 4,
-    "last_result": "Brentford 3-0 Spurs",
-    "last_date": "2026-08-22"
-  },
-  "Brentford_Hull City": {
-    "total_games": 1,
-    "Brentford_wins": 0,
-    "Hull City_wins": 0,
-    "draws": 1,
-    "last_result": "Hull City 1-1 Brentford",
-    "last_date": "2026-10-25"
-  },
-  "Brentford_West Ham": {
-    "total_games": 9,
-    "Brentford_wins": 7,
-    "West Ham_wins": 1,
-    "draws": 1,
-    "last_result": "Brentford 3-0 West Ham",
-    "last_date": "2026-05-02"
-  },
-  "Brentford_Crystal Palace": {
-    "total_games": 8,
-    "Brentford_wins": 2,
-    "Crystal Palace_wins": 1,
-    "draws": 5,
-    "last_result": "Brentford 2-2 Crystal Palace",
-    "last_date": "2026-05-17"
-  },
-  "Brentford_Sunderland": {
-    "total_games": 3,
-    "Brentford_wins": 1,
-    "Sunderland_wins": 1,
-    "draws": 1,
-    "last_result": "Brentford 1-1 Sunderland",
-    "last_date": "2026-09-05"
-  },
-  "Brentford_Ipswich": {
-    "total_games": 2,
-    "Brentford_wins": 2,
-    "Ipswich_wins": 0,
-    "draws": 0,
-    "last_result": "Ipswich 0-1 Brentford",
-    "last_date": "2025-05-10"
-  },
-  "Brentford_Wolves": {
-    "total_games": 10,
-    "Brentford_wins": 4,
-    "Wolves_wins": 3,
-    "draws": 3,
-    "last_result": "Brentford 2-2 Wolves",
-    "last_date": "2026-03-16"
-  },
-  "Brentford_Leicester": {
-    "total_games": 6,
-    "Brentford_wins": 2,
-    "Leicester_wins": 2,
-    "draws": 2,
-    "last_result": "Leicester 0-4 Brentford",
-    "last_date": "2025-02-21"
-  },
-  "Brentford_Luton": {
-    "total_games": 2,
-    "Brentford_wins": 2,
-    "Luton_wins": 0,
-    "draws": 0,
-    "last_result": "Luton 1-5 Brentford",
-    "last_date": "2024-04-20"
-  },
-  "Brentford_Burnley": {
-    "total_games": 6,
-    "Brentford_wins": 4,
-    "Burnley_wins": 2,
-    "draws": 0,
-    "last_result": "Burnley 3-4 Brentford",
-    "last_date": "2026-02-28"
-  },
-  "Brentford_Watford": {
-    "total_games": 2,
-    "Brentford_wins": 2,
-    "Watford_wins": 0,
-    "draws": 0,
-    "last_result": "Watford 1-2 Brentford",
-    "last_date": "2022-04-16"
-  },
-  "Brentford_Norwich": {
-    "total_games": 2,
-    "Brentford_wins": 1,
-    "Norwich_wins": 1,
-    "draws": 0,
-    "last_result": "Norwich 1-3 Brentford",
-    "last_date": "2022-03-05"
-  },
-  "Brentford_Sheffield Utd": {
-    "total_games": 2,
-    "Brentford_wins": 1,
-    "Sheffield Utd_wins": 1,
-    "draws": 0,
-    "last_result": "Brentford 2-0 Sheffield Utd",
-    "last_date": "2024-04-13"
-  },
-  "Brentford_Southampton": {
-    "total_games": 6,
-    "Brentford_wins": 5,
-    "Southampton_wins": 1,
-    "draws": 0,
-    "last_result": "Southampton 0-5 Brentford",
-    "last_date": "2025-01-04"
-  },
   "Aston Villa_Brighton": {
     "total_games": 12,
     "Aston Villa_wins": 8,
@@ -855,13 +671,13 @@
     "last_result": "Brighton 4-0 Aston Villa",
     "last_date": "2026-08-23"
   },
-  "Bournemouth_Brighton": {
-    "total_games": 8,
-    "Bournemouth_wins": 1,
-    "Brighton_wins": 5,
-    "draws": 2,
-    "last_result": "Bournemouth 0-0 Brighton",
-    "last_date": "2026-12-02"
+  "Brentford_Brighton": {
+    "total_games": 11,
+    "Brentford_wins": 2,
+    "Brighton_wins": 6,
+    "draws": 3,
+    "last_result": "Brighton 2-0 Brentford",
+    "last_date": "2026-11-08"
   },
   "Brighton_Newcastle": {
     "total_games": 13,
@@ -871,6 +687,14 @@
     "last_result": "Brighton 0-1 Newcastle",
     "last_date": "2026-11-29"
   },
+  "Bournemouth_Brighton": {
+    "total_games": 8,
+    "Bournemouth_wins": 1,
+    "Brighton_wins": 5,
+    "draws": 2,
+    "last_result": "Bournemouth 0-0 Brighton",
+    "last_date": "2026-12-02"
+  },
   "Brighton_Chelsea": {
     "total_games": 12,
     "Brighton_wins": 5,
@@ -878,14 +702,6 @@
     "draws": 3,
     "last_result": "Chelsea 4-3 Brighton",
     "last_date": "2026-08-30"
-  },
-  "Brighton_Man Utd": {
-    "total_games": 11,
-    "Brighton_wins": 5,
-    "Man Utd_wins": 6,
-    "draws": 0,
-    "last_result": "Brighton 0-3 Man Utd",
-    "last_date": "2026-05-24"
   },
   "Brighton_Leeds": {
     "total_games": 9,
@@ -895,6 +711,14 @@
     "last_result": "Brighton 1-1 Leeds",
     "last_date": "2026-09-05"
   },
+  "Brighton_Man Utd": {
+    "total_games": 11,
+    "Brighton_wins": 5,
+    "Man Utd_wins": 6,
+    "draws": 0,
+    "last_result": "Brighton 0-3 Man Utd",
+    "last_date": "2026-05-24"
+  },
   "Brighton_Nott'm Forest": {
     "total_games": 8,
     "Brighton_wins": 3,
@@ -902,14 +726,6 @@
     "draws": 3,
     "last_result": "Nott'm Forest 0-0 Brighton",
     "last_date": "2026-12-05"
-  },
-  "Brighton_Fulham": {
-    "total_games": 11,
-    "Brighton_wins": 2,
-    "Fulham_wins": 5,
-    "draws": 4,
-    "last_result": "Fulham 2-1 Brighton",
-    "last_date": "2026-01-24"
   },
   "Brighton_Everton": {
     "total_games": 13,
@@ -926,6 +742,14 @@
     "draws": 2,
     "last_result": "Spurs 2-2 Brighton",
     "last_date": "2026-04-18"
+  },
+  "Brighton_Fulham": {
+    "total_games": 12,
+    "Brighton_wins": 3,
+    "Fulham_wins": 5,
+    "draws": 4,
+    "last_result": "Fulham 0-4 Brighton",
+    "last_date": "2026-12-26"
   },
   "Brighton_Hull City": {
     "total_games": 1,
@@ -1047,13 +871,13 @@
     "last_result": "Southampton 0-4 Brighton",
     "last_date": "2025-02-22"
   },
-  "Aston Villa_Bournemouth": {
-    "total_games": 8,
+  "Aston Villa_Brentford": {
+    "total_games": 11,
     "Aston Villa_wins": 4,
-    "Bournemouth_wins": 1,
-    "draws": 3,
-    "last_result": "Bournemouth 1-1 Aston Villa",
-    "last_date": "2026-02-07"
+    "Brentford_wins": 3,
+    "draws": 4,
+    "last_result": "Aston Villa 2-2 Brentford",
+    "last_date": "2026-10-10"
   },
   "Aston Villa_Newcastle": {
     "total_games": 13,
@@ -1063,6 +887,14 @@
     "last_result": "Newcastle 0-1 Aston Villa",
     "last_date": "2026-10-17"
   },
+  "Aston Villa_Bournemouth": {
+    "total_games": 8,
+    "Aston Villa_wins": 4,
+    "Bournemouth_wins": 1,
+    "draws": 3,
+    "last_result": "Bournemouth 1-1 Aston Villa",
+    "last_date": "2026-02-07"
+  },
   "Aston Villa_Chelsea": {
     "total_games": 13,
     "Aston Villa_wins": 6,
@@ -1070,6 +902,14 @@
     "draws": 2,
     "last_result": "Chelsea 0-2 Aston Villa",
     "last_date": "2026-12-21"
+  },
+  "Aston Villa_Leeds": {
+    "total_games": 9,
+    "Aston Villa_wins": 5,
+    "Leeds_wins": 1,
+    "draws": 3,
+    "last_result": "Aston Villa 2-0 Leeds",
+    "last_date": "2026-12-26"
   },
   "Aston Villa_Man Utd": {
     "total_games": 13,
@@ -1079,14 +919,6 @@
     "last_result": "Man Utd 4-4 Aston Villa",
     "last_date": "2026-11-08"
   },
-  "Aston Villa_Leeds": {
-    "total_games": 8,
-    "Aston Villa_wins": 4,
-    "Leeds_wins": 1,
-    "draws": 3,
-    "last_result": "Aston Villa 1-1 Leeds",
-    "last_date": "2026-02-21"
-  },
   "Aston Villa_Nott'm Forest": {
     "total_games": 9,
     "Aston Villa_wins": 4,
@@ -1094,14 +926,6 @@
     "draws": 2,
     "last_result": "Aston Villa 1-2 Nott'm Forest",
     "last_date": "2026-09-12"
-  },
-  "Aston Villa_Fulham": {
-    "total_games": 10,
-    "Aston Villa_wins": 7,
-    "Fulham_wins": 2,
-    "draws": 1,
-    "last_result": "Aston Villa 1-1 Fulham",
-    "last_date": "2026-10-31"
   },
   "Aston Villa_Everton": {
     "total_games": 13,
@@ -1118,6 +942,14 @@
     "draws": 0,
     "last_result": "Spurs 2-3 Aston Villa",
     "last_date": "2026-09-19"
+  },
+  "Aston Villa_Fulham": {
+    "total_games": 10,
+    "Aston Villa_wins": 7,
+    "Fulham_wins": 2,
+    "draws": 1,
+    "last_result": "Aston Villa 1-1 Fulham",
+    "last_date": "2026-10-31"
   },
   "Aston Villa_Hull City": {
     "total_games": 1,
@@ -1239,6 +1071,182 @@
     "last_result": "Southampton 0-3 Aston Villa",
     "last_date": "2025-04-12"
   },
+  "Brentford_Newcastle": {
+    "total_games": 11,
+    "Brentford_wins": 3,
+    "Newcastle_wins": 7,
+    "draws": 1,
+    "last_result": "Brentford 1-4 Newcastle",
+    "last_date": "2026-12-19"
+  },
+  "Bournemouth_Brentford": {
+    "total_games": 10,
+    "Bournemouth_wins": 0,
+    "Brentford_wins": 6,
+    "draws": 4,
+    "last_result": "Bournemouth 2-2 Brentford",
+    "last_date": "2026-09-12"
+  },
+  "Brentford_Chelsea": {
+    "total_games": 11,
+    "Brentford_wins": 4,
+    "Chelsea_wins": 3,
+    "draws": 4,
+    "last_result": "Brentford 3-0 Chelsea",
+    "last_date": "2026-09-18"
+  },
+  "Brentford_Leeds": {
+    "total_games": 7,
+    "Brentford_wins": 1,
+    "Leeds_wins": 1,
+    "draws": 5,
+    "last_result": "Leeds 1-1 Brentford",
+    "last_date": "2026-08-30"
+  },
+  "Brentford_Man Utd": {
+    "total_games": 11,
+    "Brentford_wins": 4,
+    "Man Utd_wins": 6,
+    "draws": 1,
+    "last_result": "Man Utd 0-4 Brentford",
+    "last_date": "2026-11-28"
+  },
+  "Brentford_Nott'm Forest": {
+    "total_games": 8,
+    "Brentford_wins": 4,
+    "Nott'm Forest_wins": 3,
+    "draws": 1,
+    "last_result": "Brentford 2-0 Nott'm Forest",
+    "last_date": "2026-10-31"
+  },
+  "Brentford_Everton": {
+    "total_games": 8,
+    "Brentford_wins": 3,
+    "Everton_wins": 2,
+    "draws": 3,
+    "last_result": "Brentford 4-0 Everton",
+    "last_date": "2026-11-23"
+  },
+  "Brentford_Spurs": {
+    "total_games": 11,
+    "Brentford_wins": 2,
+    "Spurs_wins": 5,
+    "draws": 4,
+    "last_result": "Brentford 3-0 Spurs",
+    "last_date": "2026-08-22"
+  },
+  "Brentford_Fulham": {
+    "total_games": 8,
+    "Brentford_wins": 3,
+    "Fulham_wins": 3,
+    "draws": 2,
+    "last_result": "Fulham 0-2 Brentford",
+    "last_date": "2026-12-12"
+  },
+  "Brentford_Hull City": {
+    "total_games": 1,
+    "Brentford_wins": 0,
+    "Hull City_wins": 0,
+    "draws": 1,
+    "last_result": "Hull City 1-1 Brentford",
+    "last_date": "2026-10-25"
+  },
+  "Brentford_West Ham": {
+    "total_games": 9,
+    "Brentford_wins": 7,
+    "West Ham_wins": 1,
+    "draws": 1,
+    "last_result": "Brentford 3-0 West Ham",
+    "last_date": "2026-05-02"
+  },
+  "Brentford_Crystal Palace": {
+    "total_games": 8,
+    "Brentford_wins": 2,
+    "Crystal Palace_wins": 1,
+    "draws": 5,
+    "last_result": "Brentford 2-2 Crystal Palace",
+    "last_date": "2026-05-17"
+  },
+  "Brentford_Sunderland": {
+    "total_games": 3,
+    "Brentford_wins": 1,
+    "Sunderland_wins": 1,
+    "draws": 1,
+    "last_result": "Brentford 1-1 Sunderland",
+    "last_date": "2026-09-05"
+  },
+  "Brentford_Ipswich": {
+    "total_games": 3,
+    "Brentford_wins": 2,
+    "Ipswich_wins": 0,
+    "draws": 1,
+    "last_result": "Ipswich 0-0 Brentford",
+    "last_date": "2026-12-26"
+  },
+  "Brentford_Wolves": {
+    "total_games": 10,
+    "Brentford_wins": 4,
+    "Wolves_wins": 3,
+    "draws": 3,
+    "last_result": "Brentford 2-2 Wolves",
+    "last_date": "2026-03-16"
+  },
+  "Brentford_Leicester": {
+    "total_games": 6,
+    "Brentford_wins": 2,
+    "Leicester_wins": 2,
+    "draws": 2,
+    "last_result": "Leicester 0-4 Brentford",
+    "last_date": "2025-02-21"
+  },
+  "Brentford_Luton": {
+    "total_games": 2,
+    "Brentford_wins": 2,
+    "Luton_wins": 0,
+    "draws": 0,
+    "last_result": "Luton 1-5 Brentford",
+    "last_date": "2024-04-20"
+  },
+  "Brentford_Burnley": {
+    "total_games": 6,
+    "Brentford_wins": 4,
+    "Burnley_wins": 2,
+    "draws": 0,
+    "last_result": "Burnley 3-4 Brentford",
+    "last_date": "2026-02-28"
+  },
+  "Brentford_Watford": {
+    "total_games": 2,
+    "Brentford_wins": 2,
+    "Watford_wins": 0,
+    "draws": 0,
+    "last_result": "Watford 1-2 Brentford",
+    "last_date": "2022-04-16"
+  },
+  "Brentford_Norwich": {
+    "total_games": 2,
+    "Brentford_wins": 1,
+    "Norwich_wins": 1,
+    "draws": 0,
+    "last_result": "Norwich 1-3 Brentford",
+    "last_date": "2022-03-05"
+  },
+  "Brentford_Sheffield Utd": {
+    "total_games": 2,
+    "Brentford_wins": 1,
+    "Sheffield Utd_wins": 1,
+    "draws": 0,
+    "last_result": "Brentford 2-0 Sheffield Utd",
+    "last_date": "2024-04-13"
+  },
+  "Brentford_Southampton": {
+    "total_games": 6,
+    "Brentford_wins": 5,
+    "Southampton_wins": 1,
+    "draws": 0,
+    "last_result": "Southampton 0-5 Brentford",
+    "last_date": "2025-01-04"
+  },
   "Bournemouth_Newcastle": {
     "total_games": 8,
     "Bournemouth_wins": 2,
@@ -1246,158 +1254,6 @@
     "draws": 6,
     "last_result": "Newcastle 2-2 Bournemouth",
     "last_date": "2026-09-05"
-  },
-  "Bournemouth_Chelsea": {
-    "total_games": 9,
-    "Bournemouth_wins": 0,
-    "Chelsea_wins": 5,
-    "draws": 4,
-    "last_result": "Chelsea 5-1 Bournemouth",
-    "last_date": "2026-10-10"
-  },
-  "Bournemouth_Man Utd": {
-    "total_games": 7,
-    "Bournemouth_wins": 2,
-    "Man Utd_wins": 2,
-    "draws": 3,
-    "last_result": "Man Utd 0-3 Bournemouth",
-    "last_date": "2026-10-25"
-  },
-  "Bournemouth_Leeds": {
-    "total_games": 5,
-    "Bournemouth_wins": 2,
-    "Leeds_wins": 1,
-    "draws": 2,
-    "last_result": "Bournemouth 2-0 Leeds",
-    "last_date": "2026-10-31"
-  },
-  "Bournemouth_Nott'm Forest": {
-    "total_games": 9,
-    "Bournemouth_wins": 5,
-    "Nott'm Forest_wins": 0,
-    "draws": 4,
-    "last_result": "Bournemouth 2-0 Nott'm Forest",
-    "last_date": "2026-11-21"
-  },
-  "Bournemouth_Fulham": {
-    "total_games": 9,
-    "Bournemouth_wins": 6,
-    "Fulham_wins": 1,
-    "draws": 2,
-    "last_result": "Fulham 1-2 Bournemouth",
-    "last_date": "2026-11-29"
-  },
-  "Bournemouth_Everton": {
-    "total_games": 9,
-    "Bournemouth_wins": 5,
-    "Everton_wins": 3,
-    "draws": 1,
-    "last_result": "Bournemouth 1-1 Everton",
-    "last_date": "2026-08-29"
-  },
-  "Bournemouth_Spurs": {
-    "total_games": 9,
-    "Bournemouth_wins": 4,
-    "Spurs_wins": 3,
-    "draws": 2,
-    "last_result": "Bournemouth 3-2 Spurs",
-    "last_date": "2026-01-07"
-  },
-  "Bournemouth_Hull City": {
-    "total_games": 1,
-    "Bournemouth_wins": 0,
-    "Hull City_wins": 1,
-    "draws": 0,
-    "last_result": "Bournemouth 0-2 Hull City",
-    "last_date": "2026-12-05"
-  },
-  "Bournemouth_West Ham": {
-    "total_games": 8,
-    "Bournemouth_wins": 0,
-    "West Ham_wins": 2,
-    "draws": 6,
-    "last_result": "West Ham 0-0 Bournemouth",
-    "last_date": "2026-02-21"
-  },
-  "Bournemouth_Crystal Palace": {
-    "total_games": 7,
-    "Bournemouth_wins": 2,
-    "Crystal Palace_wins": 2,
-    "draws": 3,
-    "last_result": "Bournemouth 3-0 Crystal Palace",
-    "last_date": "2026-05-03"
-  },
-  "Bournemouth_Sunderland": {
-    "total_games": 3,
-    "Bournemouth_wins": 1,
-    "Sunderland_wins": 1,
-    "draws": 1,
-    "last_result": "Bournemouth 2-0 Sunderland",
-    "last_date": "2026-10-18"
-  },
-  "Bournemouth_Coventry City": {
-    "total_games": 1,
-    "Bournemouth_wins": 0,
-    "Coventry City_wins": 0,
-    "draws": 1,
-    "last_result": "Bournemouth 1-1 Coventry City",
-    "last_date": "2026-12-19"
-  },
-  "Bournemouth_Ipswich": {
-    "total_games": 3,
-    "Bournemouth_wins": 2,
-    "Ipswich_wins": 1,
-    "draws": 0,
-    "last_result": "Ipswich 1-2 Bournemouth",
-    "last_date": "2026-11-08"
-  },
-  "Bournemouth_Wolves": {
-    "total_games": 7,
-    "Bournemouth_wins": 4,
-    "Wolves_wins": 2,
-    "draws": 1,
-    "last_result": "Wolves 0-2 Bournemouth",
-    "last_date": "2026-01-31"
-  },
-  "Bournemouth_Leicester": {
-    "total_games": 4,
-    "Bournemouth_wins": 3,
-    "Leicester_wins": 1,
-    "draws": 0,
-    "last_result": "Bournemouth 2-0 Leicester",
-    "last_date": "2025-05-25"
-  },
-  "Bournemouth_Luton": {
-    "total_games": 2,
-    "Bournemouth_wins": 1,
-    "Luton_wins": 1,
-    "draws": 0,
-    "last_result": "Luton 2-1 Bournemouth",
-    "last_date": "2024-04-06"
-  },
-  "Bournemouth_Burnley": {
-    "total_games": 4,
-    "Bournemouth_wins": 2,
-    "Burnley_wins": 0,
-    "draws": 2,
-    "last_result": "Burnley 0-0 Bournemouth",
-    "last_date": "2026-03-14"
-  },
-  "Bournemouth_Sheffield Utd": {
-    "total_games": 2,
-    "Bournemouth_wins": 1,
-    "Sheffield Utd_wins": 0,
-    "draws": 1,
-    "last_result": "Bournemouth 2-2 Sheffield Utd",
-    "last_date": "2024-03-09"
-  },
-  "Bournemouth_Southampton": {
-    "total_games": 4,
-    "Bournemouth_wins": 3,
-    "Southampton_wins": 1,
-    "draws": 0,
-    "last_result": "Southampton 1-3 Bournemouth",
-    "last_date": "2025-02-15"
   },
   "Chelsea_Newcastle": {
     "total_games": 12,
@@ -1407,14 +1263,6 @@
     "last_result": "Chelsea 0-1 Newcastle",
     "last_date": "2026-03-14"
   },
-  "Man Utd_Newcastle": {
-    "total_games": 12,
-    "Man Utd_wins": 4,
-    "Newcastle_wins": 6,
-    "draws": 2,
-    "last_result": "Newcastle 2-1 Man Utd",
-    "last_date": "2026-12-02"
-  },
   "Leeds_Newcastle": {
     "total_games": 8,
     "Leeds_wins": 2,
@@ -1423,6 +1271,14 @@
     "last_result": "Newcastle 4-3 Leeds",
     "last_date": "2026-01-07"
   },
+  "Man Utd_Newcastle": {
+    "total_games": 12,
+    "Man Utd_wins": 4,
+    "Newcastle_wins": 6,
+    "draws": 2,
+    "last_result": "Newcastle 2-1 Man Utd",
+    "last_date": "2026-12-02"
+  },
   "Newcastle_Nott'm Forest": {
     "total_games": 8,
     "Newcastle_wins": 6,
@@ -1430,14 +1286,6 @@
     "draws": 1,
     "last_result": "Nott'm Forest 1-1 Newcastle",
     "last_date": "2026-05-10"
-  },
-  "Fulham_Newcastle": {
-    "total_games": 11,
-    "Fulham_wins": 3,
-    "Newcastle_wins": 6,
-    "draws": 2,
-    "last_result": "Fulham 1-1 Newcastle",
-    "last_date": "2026-11-07"
   },
   "Everton_Newcastle": {
     "total_games": 13,
@@ -1454,6 +1302,14 @@
     "draws": 3,
     "last_result": "Spurs 0-2 Newcastle",
     "last_date": "2026-08-29"
+  },
+  "Fulham_Newcastle": {
+    "total_games": 11,
+    "Fulham_wins": 3,
+    "Newcastle_wins": 6,
+    "draws": 2,
+    "last_result": "Fulham 1-1 Newcastle",
+    "last_date": "2026-11-07"
   },
   "Hull City_Newcastle": {
     "total_games": 1,
@@ -1575,13 +1431,157 @@
     "last_result": "Southampton 1-3 Newcastle",
     "last_date": "2025-01-25"
   },
-  "Chelsea_Man Utd": {
-    "total_games": 12,
-    "Chelsea_wins": 3,
-    "Man Utd_wins": 4,
-    "draws": 5,
-    "last_result": "Chelsea 2-0 Man Utd",
+  "Bournemouth_Chelsea": {
+    "total_games": 9,
+    "Bournemouth_wins": 0,
+    "Chelsea_wins": 5,
+    "draws": 4,
+    "last_result": "Chelsea 5-1 Bournemouth",
+    "last_date": "2026-10-10"
+  },
+  "Bournemouth_Leeds": {
+    "total_games": 5,
+    "Bournemouth_wins": 2,
+    "Leeds_wins": 1,
+    "draws": 2,
+    "last_result": "Bournemouth 2-0 Leeds",
     "last_date": "2026-10-31"
+  },
+  "Bournemouth_Man Utd": {
+    "total_games": 7,
+    "Bournemouth_wins": 2,
+    "Man Utd_wins": 2,
+    "draws": 3,
+    "last_result": "Man Utd 0-3 Bournemouth",
+    "last_date": "2026-10-25"
+  },
+  "Bournemouth_Nott'm Forest": {
+    "total_games": 9,
+    "Bournemouth_wins": 5,
+    "Nott'm Forest_wins": 0,
+    "draws": 4,
+    "last_result": "Bournemouth 2-0 Nott'm Forest",
+    "last_date": "2026-11-21"
+  },
+  "Bournemouth_Everton": {
+    "total_games": 9,
+    "Bournemouth_wins": 5,
+    "Everton_wins": 3,
+    "draws": 1,
+    "last_result": "Bournemouth 1-1 Everton",
+    "last_date": "2026-08-29"
+  },
+  "Bournemouth_Spurs": {
+    "total_games": 10,
+    "Bournemouth_wins": 4,
+    "Spurs_wins": 4,
+    "draws": 2,
+    "last_result": "Spurs 1-0 Bournemouth",
+    "last_date": "2026-12-26"
+  },
+  "Bournemouth_Fulham": {
+    "total_games": 9,
+    "Bournemouth_wins": 6,
+    "Fulham_wins": 1,
+    "draws": 2,
+    "last_result": "Fulham 1-2 Bournemouth",
+    "last_date": "2026-11-29"
+  },
+  "Bournemouth_Hull City": {
+    "total_games": 1,
+    "Bournemouth_wins": 0,
+    "Hull City_wins": 1,
+    "draws": 0,
+    "last_result": "Bournemouth 0-2 Hull City",
+    "last_date": "2026-12-05"
+  },
+  "Bournemouth_West Ham": {
+    "total_games": 8,
+    "Bournemouth_wins": 0,
+    "West Ham_wins": 2,
+    "draws": 6,
+    "last_result": "West Ham 0-0 Bournemouth",
+    "last_date": "2026-02-21"
+  },
+  "Bournemouth_Crystal Palace": {
+    "total_games": 7,
+    "Bournemouth_wins": 2,
+    "Crystal Palace_wins": 2,
+    "draws": 3,
+    "last_result": "Bournemouth 3-0 Crystal Palace",
+    "last_date": "2026-05-03"
+  },
+  "Bournemouth_Sunderland": {
+    "total_games": 3,
+    "Bournemouth_wins": 1,
+    "Sunderland_wins": 1,
+    "draws": 1,
+    "last_result": "Bournemouth 2-0 Sunderland",
+    "last_date": "2026-10-18"
+  },
+  "Bournemouth_Coventry City": {
+    "total_games": 1,
+    "Bournemouth_wins": 0,
+    "Coventry City_wins": 0,
+    "draws": 1,
+    "last_result": "Bournemouth 1-1 Coventry City",
+    "last_date": "2026-12-19"
+  },
+  "Bournemouth_Ipswich": {
+    "total_games": 3,
+    "Bournemouth_wins": 2,
+    "Ipswich_wins": 1,
+    "draws": 0,
+    "last_result": "Ipswich 1-2 Bournemouth",
+    "last_date": "2026-11-08"
+  },
+  "Bournemouth_Wolves": {
+    "total_games": 7,
+    "Bournemouth_wins": 4,
+    "Wolves_wins": 2,
+    "draws": 1,
+    "last_result": "Wolves 0-2 Bournemouth",
+    "last_date": "2026-01-31"
+  },
+  "Bournemouth_Leicester": {
+    "total_games": 4,
+    "Bournemouth_wins": 3,
+    "Leicester_wins": 1,
+    "draws": 0,
+    "last_result": "Bournemouth 2-0 Leicester",
+    "last_date": "2025-05-25"
+  },
+  "Bournemouth_Luton": {
+    "total_games": 2,
+    "Bournemouth_wins": 1,
+    "Luton_wins": 1,
+    "draws": 0,
+    "last_result": "Luton 2-1 Bournemouth",
+    "last_date": "2024-04-06"
+  },
+  "Bournemouth_Burnley": {
+    "total_games": 4,
+    "Bournemouth_wins": 2,
+    "Burnley_wins": 0,
+    "draws": 2,
+    "last_result": "Burnley 0-0 Bournemouth",
+    "last_date": "2026-03-14"
+  },
+  "Bournemouth_Sheffield Utd": {
+    "total_games": 2,
+    "Bournemouth_wins": 1,
+    "Sheffield Utd_wins": 0,
+    "draws": 1,
+    "last_result": "Bournemouth 2-2 Sheffield Utd",
+    "last_date": "2024-03-09"
+  },
+  "Bournemouth_Southampton": {
+    "total_games": 4,
+    "Bournemouth_wins": 3,
+    "Southampton_wins": 1,
+    "draws": 0,
+    "last_result": "Southampton 1-3 Bournemouth",
+    "last_date": "2025-02-15"
   },
   "Chelsea_Leeds": {
     "total_games": 9,
@@ -1591,6 +1591,14 @@
     "last_result": "Chelsea 1-4 Leeds",
     "last_date": "2026-11-21"
   },
+  "Chelsea_Man Utd": {
+    "total_games": 12,
+    "Chelsea_wins": 3,
+    "Man Utd_wins": 4,
+    "draws": 5,
+    "last_result": "Chelsea 2-0 Man Utd",
+    "last_date": "2026-10-31"
+  },
   "Chelsea_Nott'm Forest": {
     "total_games": 9,
     "Chelsea_wins": 3,
@@ -1598,14 +1606,6 @@
     "draws": 3,
     "last_result": "Nott'm Forest 3-2 Chelsea",
     "last_date": "2026-11-27"
-  },
-  "Chelsea_Fulham": {
-    "total_games": 11,
-    "Chelsea_wins": 7,
-    "Fulham_wins": 3,
-    "draws": 1,
-    "last_result": "Fulham 2-3 Chelsea",
-    "last_date": "2026-08-24"
   },
   "Chelsea_Everton": {
     "total_games": 12,
@@ -1622,6 +1622,14 @@
     "draws": 2,
     "last_result": "Chelsea 0-2 Spurs",
     "last_date": "2026-10-24"
+  },
+  "Chelsea_Fulham": {
+    "total_games": 11,
+    "Chelsea_wins": 7,
+    "Fulham_wins": 3,
+    "draws": 1,
+    "last_result": "Fulham 2-3 Chelsea",
+    "last_date": "2026-08-24"
   },
   "Chelsea_Hull City": {
     "total_games": 1,
@@ -1662,6 +1670,14 @@
     "draws": 1,
     "last_result": "Chelsea 2-5 West Brom",
     "last_date": "2021-04-03"
+  },
+  "Chelsea_Coventry City": {
+    "total_games": 1,
+    "Chelsea_wins": 1,
+    "Coventry City_wins": 0,
+    "draws": 0,
+    "last_result": "Coventry City 1-3 Chelsea",
+    "last_date": "2026-12-27"
   },
   "Chelsea_Ipswich": {
     "total_games": 2,
@@ -1743,21 +1759,149 @@
     "last_result": "Leeds 1-1 Man Utd",
     "last_date": "2026-10-18"
   },
-  "Man Utd_Nott'm Forest": {
+  "Leeds_Nott'm Forest": {
+    "total_games": 5,
+    "Leeds_wins": 3,
+    "Nott'm Forest_wins": 2,
+    "draws": 0,
+    "last_result": "Nott'm Forest 0-1 Leeds",
+    "last_date": "2026-08-22"
+  },
+  "Everton_Leeds": {
     "total_games": 8,
-    "Man Utd_wins": 4,
+    "Everton_wins": 3,
+    "Leeds_wins": 2,
+    "draws": 3,
+    "last_result": "Everton 1-1 Leeds",
+    "last_date": "2026-01-26"
+  },
+  "Leeds_Spurs": {
+    "total_games": 9,
+    "Leeds_wins": 2,
+    "Spurs_wins": 6,
+    "draws": 1,
+    "last_result": "Leeds 1-0 Spurs",
+    "last_date": "2026-11-07"
+  },
+  "Fulham_Leeds": {
+    "total_games": 7,
+    "Fulham_wins": 3,
+    "Leeds_wins": 4,
+    "draws": 0,
+    "last_result": "Leeds 3-0 Fulham",
+    "last_date": "2026-12-19"
+  },
+  "Leeds_West Ham": {
+    "total_games": 8,
+    "Leeds_wins": 2,
+    "West Ham_wins": 5,
+    "draws": 1,
+    "last_result": "West Ham 3-0 Leeds",
+    "last_date": "2026-05-24"
+  },
+  "Crystal Palace_Leeds": {
+    "total_games": 9,
+    "Crystal Palace_wins": 3,
+    "Leeds_wins": 3,
+    "draws": 3,
+    "last_result": "Leeds 0-0 Crystal Palace",
+    "last_date": "2026-09-20"
+  },
+  "Leeds_Sunderland": {
+    "total_games": 3,
+    "Leeds_wins": 0,
+    "Sunderland_wins": 1,
+    "draws": 2,
+    "last_result": "Sunderland 0-0 Leeds",
+    "last_date": "2026-10-25"
+  },
+  "Leeds_West Brom": {
+    "total_games": 2,
+    "Leeds_wins": 2,
+    "West Brom_wins": 0,
+    "draws": 0,
+    "last_result": "Leeds 3-1 West Brom",
+    "last_date": "2021-05-23"
+  },
+  "Coventry City_Leeds": {
+    "total_games": 1,
+    "Coventry City_wins": 0,
+    "Leeds_wins": 1,
+    "draws": 0,
+    "last_result": "Leeds 3-0 Coventry City",
+    "last_date": "2026-11-28"
+  },
+  "Ipswich_Leeds": {
+    "total_games": 1,
+    "Ipswich_wins": 0,
+    "Leeds_wins": 1,
+    "draws": 0,
+    "last_result": "Leeds 2-1 Ipswich",
+    "last_date": "2026-12-05"
+  },
+  "Leeds_Wolves": {
+    "total_games": 8,
+    "Leeds_wins": 5,
+    "Wolves_wins": 2,
+    "draws": 1,
+    "last_result": "Leeds 3-0 Wolves",
+    "last_date": "2026-04-18"
+  },
+  "Leeds_Leicester": {
+    "total_games": 6,
+    "Leeds_wins": 1,
+    "Leicester_wins": 3,
+    "draws": 2,
+    "last_result": "Leeds 1-1 Leicester",
+    "last_date": "2023-04-25"
+  },
+  "Burnley_Leeds": {
+    "total_games": 6,
+    "Burnley_wins": 1,
+    "Leeds_wins": 4,
+    "draws": 1,
+    "last_result": "Leeds 3-1 Burnley",
+    "last_date": "2026-05-01"
+  },
+  "Leeds_Watford": {
+    "total_games": 2,
+    "Leeds_wins": 2,
+    "Watford_wins": 0,
+    "draws": 0,
+    "last_result": "Watford 0-3 Leeds",
+    "last_date": "2022-04-09"
+  },
+  "Leeds_Norwich": {
+    "total_games": 2,
+    "Leeds_wins": 2,
+    "Norwich_wins": 0,
+    "draws": 0,
+    "last_result": "Leeds 2-1 Norwich",
+    "last_date": "2022-03-13"
+  },
+  "Leeds_Sheffield Utd": {
+    "total_games": 2,
+    "Leeds_wins": 2,
+    "Sheffield Utd_wins": 0,
+    "draws": 0,
+    "last_result": "Leeds 2-1 Sheffield Utd",
+    "last_date": "2021-04-03"
+  },
+  "Leeds_Southampton": {
+    "total_games": 6,
+    "Leeds_wins": 3,
+    "Southampton_wins": 1,
+    "draws": 2,
+    "last_result": "Leeds 1-0 Southampton",
+    "last_date": "2023-02-25"
+  },
+  "Man Utd_Nott'm Forest": {
+    "total_games": 9,
+    "Man Utd_wins": 5,
     "Nott'm Forest_wins": 3,
     "draws": 1,
-    "last_result": "Man Utd 3-2 Nott'm Forest",
-    "last_date": "2026-05-17"
-  },
-  "Fulham_Man Utd": {
-    "total_games": 11,
-    "Fulham_wins": 1,
-    "Man Utd_wins": 7,
-    "draws": 3,
-    "last_result": "Fulham 1-1 Man Utd",
-    "last_date": "2026-09-20"
+    "last_result": "Man Utd 2-0 Nott'm Forest",
+    "last_date": "2026-12-27"
   },
   "Everton_Man Utd": {
     "total_games": 13,
@@ -1774,6 +1918,14 @@
     "draws": 4,
     "last_result": "Man Utd 1-1 Spurs",
     "last_date": "2026-10-10"
+  },
+  "Fulham_Man Utd": {
+    "total_games": 11,
+    "Fulham_wins": 1,
+    "Man Utd_wins": 7,
+    "draws": 3,
+    "last_result": "Fulham 1-1 Man Utd",
+    "last_date": "2026-09-20"
   },
   "Hull City_Man Utd": {
     "total_games": 1,
@@ -1895,150 +2047,6 @@
     "last_result": "Man Utd 3-1 Southampton",
     "last_date": "2025-01-16"
   },
-  "Leeds_Nott'm Forest": {
-    "total_games": 5,
-    "Leeds_wins": 3,
-    "Nott'm Forest_wins": 2,
-    "draws": 0,
-    "last_result": "Nott'm Forest 0-1 Leeds",
-    "last_date": "2026-08-22"
-  },
-  "Fulham_Leeds": {
-    "total_games": 7,
-    "Fulham_wins": 3,
-    "Leeds_wins": 4,
-    "draws": 0,
-    "last_result": "Leeds 3-0 Fulham",
-    "last_date": "2026-12-19"
-  },
-  "Everton_Leeds": {
-    "total_games": 8,
-    "Everton_wins": 3,
-    "Leeds_wins": 2,
-    "draws": 3,
-    "last_result": "Everton 1-1 Leeds",
-    "last_date": "2026-01-26"
-  },
-  "Leeds_Spurs": {
-    "total_games": 9,
-    "Leeds_wins": 2,
-    "Spurs_wins": 6,
-    "draws": 1,
-    "last_result": "Leeds 1-0 Spurs",
-    "last_date": "2026-11-07"
-  },
-  "Leeds_West Ham": {
-    "total_games": 8,
-    "Leeds_wins": 2,
-    "West Ham_wins": 5,
-    "draws": 1,
-    "last_result": "West Ham 3-0 Leeds",
-    "last_date": "2026-05-24"
-  },
-  "Crystal Palace_Leeds": {
-    "total_games": 9,
-    "Crystal Palace_wins": 3,
-    "Leeds_wins": 3,
-    "draws": 3,
-    "last_result": "Leeds 0-0 Crystal Palace",
-    "last_date": "2026-09-20"
-  },
-  "Leeds_Sunderland": {
-    "total_games": 3,
-    "Leeds_wins": 0,
-    "Sunderland_wins": 1,
-    "draws": 2,
-    "last_result": "Sunderland 0-0 Leeds",
-    "last_date": "2026-10-25"
-  },
-  "Leeds_West Brom": {
-    "total_games": 2,
-    "Leeds_wins": 2,
-    "West Brom_wins": 0,
-    "draws": 0,
-    "last_result": "Leeds 3-1 West Brom",
-    "last_date": "2021-05-23"
-  },
-  "Coventry City_Leeds": {
-    "total_games": 1,
-    "Coventry City_wins": 0,
-    "Leeds_wins": 1,
-    "draws": 0,
-    "last_result": "Leeds 3-0 Coventry City",
-    "last_date": "2026-11-28"
-  },
-  "Ipswich_Leeds": {
-    "total_games": 1,
-    "Ipswich_wins": 0,
-    "Leeds_wins": 1,
-    "draws": 0,
-    "last_result": "Leeds 2-1 Ipswich",
-    "last_date": "2026-12-05"
-  },
-  "Leeds_Wolves": {
-    "total_games": 8,
-    "Leeds_wins": 5,
-    "Wolves_wins": 2,
-    "draws": 1,
-    "last_result": "Leeds 3-0 Wolves",
-    "last_date": "2026-04-18"
-  },
-  "Leeds_Leicester": {
-    "total_games": 6,
-    "Leeds_wins": 1,
-    "Leicester_wins": 3,
-    "draws": 2,
-    "last_result": "Leeds 1-1 Leicester",
-    "last_date": "2023-04-25"
-  },
-  "Burnley_Leeds": {
-    "total_games": 6,
-    "Burnley_wins": 1,
-    "Leeds_wins": 4,
-    "draws": 1,
-    "last_result": "Leeds 3-1 Burnley",
-    "last_date": "2026-05-01"
-  },
-  "Leeds_Watford": {
-    "total_games": 2,
-    "Leeds_wins": 2,
-    "Watford_wins": 0,
-    "draws": 0,
-    "last_result": "Watford 0-3 Leeds",
-    "last_date": "2022-04-09"
-  },
-  "Leeds_Norwich": {
-    "total_games": 2,
-    "Leeds_wins": 2,
-    "Norwich_wins": 0,
-    "draws": 0,
-    "last_result": "Leeds 2-1 Norwich",
-    "last_date": "2022-03-13"
-  },
-  "Leeds_Sheffield Utd": {
-    "total_games": 2,
-    "Leeds_wins": 2,
-    "Sheffield Utd_wins": 0,
-    "draws": 0,
-    "last_result": "Leeds 2-1 Sheffield Utd",
-    "last_date": "2021-04-03"
-  },
-  "Leeds_Southampton": {
-    "total_games": 6,
-    "Leeds_wins": 3,
-    "Southampton_wins": 1,
-    "draws": 2,
-    "last_result": "Leeds 1-0 Southampton",
-    "last_date": "2023-02-25"
-  },
-  "Fulham_Nott'm Forest": {
-    "total_games": 8,
-    "Fulham_wins": 6,
-    "Nott'm Forest_wins": 1,
-    "draws": 1,
-    "last_result": "Nott'm Forest 0-0 Fulham",
-    "last_date": "2026-03-15"
-  },
   "Everton_Nott'm Forest": {
     "total_games": 8,
     "Everton_wins": 5,
@@ -2054,6 +2062,14 @@
     "draws": 1,
     "last_result": "Nott'm Forest 0-0 Spurs",
     "last_date": "2026-09-05"
+  },
+  "Fulham_Nott'm Forest": {
+    "total_games": 8,
+    "Fulham_wins": 6,
+    "Nott'm Forest_wins": 1,
+    "draws": 1,
+    "last_result": "Nott'm Forest 0-0 Fulham",
+    "last_date": "2026-03-15"
   },
   "Hull City_Nott'm Forest": {
     "total_games": 1,
@@ -2151,126 +2167,6 @@
     "last_result": "Southampton 0-1 Nott'm Forest",
     "last_date": "2024-08-24"
   },
-  "Everton_Fulham": {
-    "total_games": 11,
-    "Everton_wins": 4,
-    "Fulham_wins": 3,
-    "draws": 4,
-    "last_result": "Everton 2-2 Fulham",
-    "last_date": "2026-12-06"
-  },
-  "Fulham_Spurs": {
-    "total_games": 11,
-    "Fulham_wins": 4,
-    "Spurs_wins": 4,
-    "draws": 3,
-    "last_result": "Spurs 1-1 Fulham",
-    "last_date": "2026-12-03"
-  },
-  "Fulham_Hull City": {
-    "total_games": 1,
-    "Fulham_wins": 1,
-    "Hull City_wins": 0,
-    "draws": 0,
-    "last_result": "Fulham 1-0 Hull City",
-    "last_date": "2026-10-17"
-  },
-  "Fulham_West Ham": {
-    "total_games": 10,
-    "Fulham_wins": 3,
-    "West Ham_wins": 5,
-    "draws": 2,
-    "last_result": "Fulham 0-1 West Ham",
-    "last_date": "2026-03-04"
-  },
-  "Crystal Palace_Fulham": {
-    "total_games": 12,
-    "Crystal Palace_wins": 4,
-    "Fulham_wins": 3,
-    "draws": 5,
-    "last_result": "Fulham 2-3 Crystal Palace",
-    "last_date": "2026-09-05"
-  },
-  "Fulham_Sunderland": {
-    "total_games": 3,
-    "Fulham_wins": 2,
-    "Sunderland_wins": 1,
-    "draws": 0,
-    "last_result": "Sunderland 1-0 Fulham",
-    "last_date": "2026-08-30"
-  },
-  "Fulham_West Brom": {
-    "total_games": 2,
-    "Fulham_wins": 1,
-    "West Brom_wins": 0,
-    "draws": 1,
-    "last_result": "West Brom 2-2 Fulham",
-    "last_date": "2021-01-30"
-  },
-  "Coventry City_Fulham": {
-    "total_games": 1,
-    "Coventry City_wins": 0,
-    "Fulham_wins": 1,
-    "draws": 0,
-    "last_result": "Coventry City 0-1 Fulham",
-    "last_date": "2026-10-24"
-  },
-  "Fulham_Ipswich": {
-    "total_games": 3,
-    "Fulham_wins": 0,
-    "Ipswich_wins": 1,
-    "draws": 2,
-    "last_result": "Ipswich 2-1 Fulham",
-    "last_date": "2026-10-10"
-  },
-  "Fulham_Wolves": {
-    "total_games": 9,
-    "Fulham_wins": 3,
-    "Wolves_wins": 3,
-    "draws": 3,
-    "last_result": "Wolves 1-1 Fulham",
-    "last_date": "2026-05-17"
-  },
-  "Fulham_Leicester": {
-    "total_games": 5,
-    "Fulham_wins": 4,
-    "Leicester_wins": 1,
-    "draws": 0,
-    "last_result": "Fulham 2-1 Leicester",
-    "last_date": "2024-08-24"
-  },
-  "Fulham_Luton": {
-    "total_games": 2,
-    "Fulham_wins": 2,
-    "Luton_wins": 0,
-    "draws": 0,
-    "last_result": "Luton 2-4 Fulham",
-    "last_date": "2024-05-19"
-  },
-  "Burnley_Fulham": {
-    "total_games": 6,
-    "Burnley_wins": 2,
-    "Fulham_wins": 2,
-    "draws": 2,
-    "last_result": "Fulham 3-1 Burnley",
-    "last_date": "2026-03-21"
-  },
-  "Fulham_Sheffield Utd": {
-    "total_games": 4,
-    "Fulham_wins": 2,
-    "Sheffield Utd_wins": 0,
-    "draws": 2,
-    "last_result": "Sheffield Utd 3-3 Fulham",
-    "last_date": "2024-03-30"
-  },
-  "Fulham_Southampton": {
-    "total_games": 6,
-    "Fulham_wins": 3,
-    "Southampton_wins": 1,
-    "draws": 2,
-    "last_result": "Southampton 1-2 Fulham",
-    "last_date": "2025-04-26"
-  },
   "Everton_Spurs": {
     "total_games": 12,
     "Everton_wins": 1,
@@ -2278,6 +2174,14 @@
     "draws": 5,
     "last_result": "Spurs 0-0 Everton",
     "last_date": "2026-09-12"
+  },
+  "Everton_Fulham": {
+    "total_games": 11,
+    "Everton_wins": 4,
+    "Fulham_wins": 3,
+    "draws": 4,
+    "last_result": "Everton 2-2 Fulham",
+    "last_date": "2026-12-06"
   },
   "Everton_Hull City": {
     "total_games": 1,
@@ -2304,12 +2208,12 @@
     "last_date": "2026-08-22"
   },
   "Everton_Sunderland": {
-    "total_games": 1,
+    "total_games": 2,
     "Everton_wins": 0,
-    "Sunderland_wins": 1,
+    "Sunderland_wins": 2,
     "draws": 0,
-    "last_result": "Everton 1-3 Sunderland",
-    "last_date": "2026-05-17"
+    "last_result": "Everton 0-2 Sunderland",
+    "last_date": "2026-12-26"
   },
   "Everton_West Brom": {
     "total_games": 2,
@@ -2398,6 +2302,14 @@
     "draws": 0,
     "last_result": "Everton 2-0 Southampton",
     "last_date": "2025-05-18"
+  },
+  "Fulham_Spurs": {
+    "total_games": 11,
+    "Fulham_wins": 4,
+    "Spurs_wins": 4,
+    "draws": 3,
+    "last_result": "Spurs 1-1 Fulham",
+    "last_date": "2026-12-03"
   },
   "Hull City_Spurs": {
     "total_games": 1,
@@ -2518,6 +2430,110 @@
     "draws": 2,
     "last_result": "Spurs 3-1 Southampton",
     "last_date": "2025-04-06"
+  },
+  "Fulham_Hull City": {
+    "total_games": 1,
+    "Fulham_wins": 1,
+    "Hull City_wins": 0,
+    "draws": 0,
+    "last_result": "Fulham 1-0 Hull City",
+    "last_date": "2026-10-17"
+  },
+  "Fulham_West Ham": {
+    "total_games": 10,
+    "Fulham_wins": 3,
+    "West Ham_wins": 5,
+    "draws": 2,
+    "last_result": "Fulham 0-1 West Ham",
+    "last_date": "2026-03-04"
+  },
+  "Crystal Palace_Fulham": {
+    "total_games": 12,
+    "Crystal Palace_wins": 4,
+    "Fulham_wins": 3,
+    "draws": 5,
+    "last_result": "Fulham 2-3 Crystal Palace",
+    "last_date": "2026-09-05"
+  },
+  "Fulham_Sunderland": {
+    "total_games": 3,
+    "Fulham_wins": 2,
+    "Sunderland_wins": 1,
+    "draws": 0,
+    "last_result": "Sunderland 1-0 Fulham",
+    "last_date": "2026-08-30"
+  },
+  "Fulham_West Brom": {
+    "total_games": 2,
+    "Fulham_wins": 1,
+    "West Brom_wins": 0,
+    "draws": 1,
+    "last_result": "West Brom 2-2 Fulham",
+    "last_date": "2021-01-30"
+  },
+  "Coventry City_Fulham": {
+    "total_games": 1,
+    "Coventry City_wins": 0,
+    "Fulham_wins": 1,
+    "draws": 0,
+    "last_result": "Coventry City 0-1 Fulham",
+    "last_date": "2026-10-24"
+  },
+  "Fulham_Ipswich": {
+    "total_games": 3,
+    "Fulham_wins": 0,
+    "Ipswich_wins": 1,
+    "draws": 2,
+    "last_result": "Ipswich 2-1 Fulham",
+    "last_date": "2026-10-10"
+  },
+  "Fulham_Wolves": {
+    "total_games": 9,
+    "Fulham_wins": 3,
+    "Wolves_wins": 3,
+    "draws": 3,
+    "last_result": "Wolves 1-1 Fulham",
+    "last_date": "2026-05-17"
+  },
+  "Fulham_Leicester": {
+    "total_games": 5,
+    "Fulham_wins": 4,
+    "Leicester_wins": 1,
+    "draws": 0,
+    "last_result": "Fulham 2-1 Leicester",
+    "last_date": "2024-08-24"
+  },
+  "Fulham_Luton": {
+    "total_games": 2,
+    "Fulham_wins": 2,
+    "Luton_wins": 0,
+    "draws": 0,
+    "last_result": "Luton 2-4 Fulham",
+    "last_date": "2024-05-19"
+  },
+  "Burnley_Fulham": {
+    "total_games": 6,
+    "Burnley_wins": 2,
+    "Fulham_wins": 2,
+    "draws": 2,
+    "last_result": "Fulham 3-1 Burnley",
+    "last_date": "2026-03-21"
+  },
+  "Fulham_Sheffield Utd": {
+    "total_games": 4,
+    "Fulham_wins": 2,
+    "Sheffield Utd_wins": 0,
+    "draws": 2,
+    "last_result": "Sheffield Utd 3-3 Fulham",
+    "last_date": "2024-03-30"
+  },
+  "Fulham_Southampton": {
+    "total_games": 6,
+    "Fulham_wins": 3,
+    "Southampton_wins": 1,
+    "draws": 2,
+    "last_result": "Southampton 1-2 Fulham",
+    "last_date": "2025-04-26"
   },
   "Crystal Palace_Hull City": {
     "total_games": 1,
