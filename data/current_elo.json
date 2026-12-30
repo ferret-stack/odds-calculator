@@ -4,75 +4,75 @@
     "rank": 1
   },
   "Man City": {
-    "elo": 1984,
+    "elo": 1989,
     "rank": 2
   },
   "Liverpool": {
-    "elo": 1895,
+    "elo": 1900,
     "rank": 3
   },
   "Brighton": {
-    "elo": 1888,
+    "elo": 1890,
     "rank": 4
   },
   "Aston Villa": {
-    "elo": 1873,
+    "elo": 1872,
     "rank": 5
   },
   "Brentford": {
-    "elo": 1850,
+    "elo": 1848,
     "rank": 6
   },
   "Newcastle": {
-    "elo": 1844,
+    "elo": 1831,
     "rank": 7
   },
-  "Chelsea": {
-    "elo": 1820,
+  "Bournemouth": {
+    "elo": 1827,
     "rank": 8
   },
-  "Bournemouth": {
-    "elo": 1818,
+  "Chelsea": {
+    "elo": 1822,
     "rank": 9
   },
-  "Man Utd": {
-    "elo": 1804,
+  "Leeds": {
+    "elo": 1809,
     "rank": 10
   },
-  "Leeds": {
-    "elo": 1796,
+  "Man Utd": {
+    "elo": 1800,
     "rank": 11
   },
   "Nott'm Forest": {
-    "elo": 1783,
+    "elo": 1787,
     "rank": 12
   },
   "Spurs": {
-    "elo": 1775,
+    "elo": 1771,
     "rank": 13
   },
-  "Everton": {
-    "elo": 1754,
+  "Hull City": {
+    "elo": 1757,
     "rank": 14
   },
-  "Hull City": {
-    "elo": 1754,
+  "Fulham": {
+    "elo": 1752,
     "rank": 15
   },
-  "Fulham": {
-    "elo": 1751,
+  "Everton": {
+    "elo": 1752,
     "rank": 16
   },
   "West Ham": {
-    "elo": 1744,
+    "elo": 1741,
     "rank": 17
   },
   "Crystal Palace": {
-    "elo": 1737,
+    "elo": 1739,
     "rank": 18
   },
   "Sunderland": {
-    "elo": 1727,
+    "elo": 1730,
     "rank": 19
   },
   "West Brom": {
@@ -80,43 +80,43 @@
     "rank": 20
   },
   "Coventry City": {
-    "elo": 1665,
+    "elo": 1668,
     "rank": 21
   },
   "Ipswich": {
-    "elo": 1663,
+    "elo": 1664,
     "rank": 22
   },
   "Wolves": {
-    "elo": 1650,
+    "elo": 1658,
     "rank": 23
   },
-  "Leicester": {
-    "elo": 1647,
+  "Luton": {
+    "elo": 1634,
     "rank": 24
   },
-  "Luton": {
-    "elo": 1635,
+  "Leicester": {
+    "elo": 1628,
     "rank": 25
   },
   "Burnley": {
-    "elo": 1613,
+    "elo": 1614,
     "rank": 26
   },
   "Watford": {
-    "elo": 1601,
+    "elo": 1600,
     "rank": 27
   },
   "Norwich": {
-    "elo": 1597,
+    "elo": 1594,
     "rank": 28
   },
   "Sheffield Utd": {
-    "elo": 1556,
+    "elo": 1557,
     "rank": 29
   },
   "Southampton": {
-    "elo": 1534,
+    "elo": 1545,
     "rank": 30
   }
 }

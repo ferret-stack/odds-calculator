@@ -92,26 +92,30 @@ class TestBandEvidence(unittest.TestCase):
         model = calculate_fair_odds(self.elo[home], self.elo[away], ELO_BANDS)
         return model, band_evidence(model, ELO_BANDS)
 
-    def test_forest_carries_its_band_and_sample_size(self):
-        """Nott'm Forest v Spurs: 61 ELO points apart -> Band 2, n = 528."""
-        model, evidence = self._evidence("Nott'm Forest", 'Spurs')
-        home = evidence['home_win']
+    def _assert_carries_its_band(self, home, away):
+        """
+        The expected numbers come from the data files, not from literals: they
+        move every matchweek, and pinned ones fail without anything being wrong.
+        """
+        model, evidence = self._evidence(home, away)
+        band = min(abs(self.elo[home] - self.elo[away]) // 50 + 1, 10)
+        row = ELO_BANDS[band - 1]
+        stronger_home = self.elo[home] > self.elo[away]
+        entry = evidence['home_win']
 
-        self.assertEqual(model['meta']['band'], 2)
-        self.assertEqual(home['band'], 2)
-        self.assertEqual(home['band_range'], '51-100')
-        self.assertEqual(home['match_count'], 528)
-        self.assertEqual(home['band_proportion'], 0.4924)
-        self.assertEqual(home['interval'], 'wilson_95')
+        self.assertEqual(model['meta']['band'], band)
+        self.assertEqual(entry['band'], band)
+        self.assertEqual(entry['band_range'], row['range'])
+        self.assertEqual(entry['match_count'], row['total_games'])
+        self.assertEqual(entry['band_proportion'],
+                         row['stronger_win_pct' if stronger_home else 'weaker_win_pct'])
+        self.assertEqual(entry['interval'], 'wilson_95')
+
+    def test_forest_carries_its_band_and_sample_size(self):
+        self._assert_carries_its_band("Nott'm Forest", 'Spurs')
 
     def test_arsenal_carries_its_band_and_sample_size(self):
-        """Arsenal v Chelsea: 185 points apart -> Band 4, n = 285."""
-        model, evidence = self._evidence('Arsenal', 'Chelsea')
-        home = evidence['home_win']
-
-        self.assertEqual(model['meta']['band'], 4)
-        self.assertEqual(home['match_count'], 285)
-        self.assertEqual(home['band_proportion'], 0.5825)
+        self._assert_carries_its_band('Arsenal', 'Chelsea')
 
     def test_the_adjusted_interval_brackets_the_staked_probability(self):
         """
@@ -204,10 +208,11 @@ class TestBandEvidence(unittest.TestCase):
         self.assertEqual(band_evidence(model, ELO_BANDS), {})
 
     def test_summarise_names_the_sample_size(self):
-        _, evidence = self._evidence('Arsenal', 'Chelsea')
+        model, evidence = self._evidence('Arsenal', 'Chelsea')
+        band = model['meta']['band']
         line = summarise(evidence['home_win'])
-        self.assertIn('n=285', line)
-        self.assertIn('band 4', line)
+        self.assertIn(f"n={ELO_BANDS[band - 1]['total_games']}", line)
+        self.assertIn(f'band {band}', line)
 
 
 class TestInstrumentationOnly(unittest.TestCase):

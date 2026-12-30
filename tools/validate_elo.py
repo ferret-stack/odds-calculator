@@ -14,8 +14,13 @@ Run:  python3 tools/validate_elo.py [--data DIR] [--label NAME]
 
 import argparse
 import json
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from elo_calculator import chain_order  # noqa: E402
 
 
 def load(data_dir):
@@ -25,11 +30,9 @@ def load(data_dir):
 
 def swing_report(matches):
     """Per-team consecutive ELO movements across the match record."""
-    # Ordered by match_id, which is the order the chain is built in. Sorting
-    # by date here would manufacture phantom swings wherever the (separately
-    # corrupted) dates disagree with true match order.
+    # Same order the chain is built in; any other would show phantom swings.
     by_team = defaultdict(list)
-    for m in sorted(matches, key=lambda x: x['match_id']):
+    for m in sorted(matches, key=chain_order):
         for side in ('home', 'away'):
             elo = m.get(f'{side}_elo')
             if elo is not None:

@@ -20,6 +20,7 @@ from elo_calculator import (
     calculate_fair_odds,
     calculate_home_advantage_multipliers,
     calculate_elo_bands,
+    chain_order,
     classify_winner,
     elo_band as elo_band_for_diff,
     league_baseline_elo,
@@ -220,13 +221,12 @@ class OddsCalculator:
         # An explicit per-match flag replaces it. It cannot be poisoned by one
         # bad date, and a match is processed exactly once.
         #
-        # Ordered by match_id, not date: IDs are issued per matchweek in
-        # fixture order, so ID order is true match order, and it does not
-        # depend on the dates being right. The chain is order-dependent, so
-        # replaying a match out of sequence applies its update against the
-        # wrong prior ratings.
+        # Ordered by date then home team (see chain_order), the same order
+        # tools/rebuild_elo.py uses. The chain is order-dependent, so replaying
+        # a match out of sequence applies its update against the wrong prior
+        # ratings. tools/check_matches.py checks the dates it relies on.
         new_matches = [m for m in self.matches_data if not m.get('elo_processed')]
-        new_matches = sorted(new_matches, key=lambda x: x['match_id'])
+        new_matches = sorted(new_matches, key=chain_order)
 
         # A record can be unprocessed *and* scoreless -- e.g. a fixture that
         # was appended before full-time (or by some other path that never
@@ -1160,4 +1160,9 @@ if __name__ == "__main__":
     # 3. Generate all JSON files
     calc.generate_all_json_files()
     
+    # 4. Fail loudly if a game is missing, duplicated or misdated
+    from tools.check_matches import run_check
+    if not run_check(calc.data_dir):
+        raise SystemExit(1)
+
     print("\n✅ Complete! Push files to GitHub to update your website.")

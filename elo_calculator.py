@@ -91,6 +91,19 @@ def classify_winner(home_goals, away_goals, home_elo, away_elo):
     return 'stronger' if winner_elo > loser_elo else 'weaker'
 
 
+def chain_order(match):
+    """
+    Sort key for replaying matches through the ELO chain: date, then home team.
+
+    match_id used to be the key, but the IDs do not cover every game (78 were
+    never scraped and carry label IDs from 900001 up) and a postponed game
+    keeps the ID of its original matchweek. A team never plays twice in a day,
+    so same-day order only matters when a promoted club is seeded on an opening
+    weekend; home team is the fixed tie-break.
+    """
+    return match['date'], match['home_team']
+
+
 def elo_band(elo_diff):
     """Band number (1-10) for an absolute ELO difference."""
     return min(int(abs(elo_diff) // 50) + 1, 10)

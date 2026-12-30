@@ -1,5 +1,5 @@
 """
-One-shot repair + rebuild of the ELO chain.
+Full rebuild of the ELO chain.
 
 Recomputes every match's pre-match ratings, ELO difference, band and winner
 label from scratch, chronologically, and rewrites the derived JSON files.
@@ -22,8 +22,7 @@ Run:  python3 tools/rebuild_elo.py [--data DIR] [--out DIR] [--dry-run]
 import argparse
 import json
 import sys
-from collections import Counter, defaultdict
-from datetime import date
+from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -31,117 +30,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from elo_calculator import (
     ELOCalculator,
     SEED_ELO,
+    chain_order,
     classify_winner,
     elo_band,
     calculate_elo_bands,
     calculate_home_advantage_multipliers,
 )
 
-# Six matches carry 2026-12-30, a date six months after the season ended. The
-# surrounding match IDs (2562074-2562085) run 2025-12-27 -> 2026-01-01, so the
-# day and month are right and the year rolled over early -- almost certainly a
-# scraper parsing "30 Dec" against the matchweek's January fixtures. This is
-# the date that poisoned update_elo_ratings' "newer than last history entry"
-# filter and froze the whole pipeline.
-DATE_CORRECTIONS = {'2026-12-30': '2025-12-30'}
-
-# A second, larger date defect: ~10% of matches have the day and month
-# transposed (DD/MM parsed as MM/DD), so they only affect dates where the day
-# is <= 12 and are invisible otherwise. Confirmed against reality -- Aston
-# Villa 7-2 Liverpool is stored as 2020-04-10 but was played on 4 Oct 2020.
-#
-# Detection leans on match_id ordering: IDs are assigned per matchweek,
-# alphabetically by home team, so ID order is matchweek order. A match whose
-# date is far from its ID-neighbours' dates, and which lands back among them
-# once day and month are swapped, is a transposition. Both conditions must
-# hold, so an unambiguous date (day > 12) or one already consistent with its
-# neighbours is never touched.
-#
-# This matters here because the ELO chain is order-dependent: processing a
-# match out of sequence applies the update against the wrong prior ratings.
-BACKWARD_PENALTY = 3.0     # a backward step is worse than a long gap
-PLAUSIBLE_GAP_DAYS = 21    # free forward gap; longer is penalised (winter/summer breaks)
-
-# Promoted into the upcoming season. Seeded deliberately, NOT defaulted --
-# see seed_for_season() and the note in main().
-PROMOTED_TEAMS = ['Hull City', 'Coventry City', 'Ipswich Town']
+# Promoted into PROMOTED_SEASON. Seeded deliberately, NOT defaulted: all three
+# start that season at the bottom-four average of the one before, replacing any
+# stale rating from an earlier spell. Names are as stored in matches_data.json.
+PROMOTED_SEASON = '2026-27'
+PROMOTED_TEAMS = ['Hull City', 'Coventry City', 'Ipswich']
 
 SEASON_START_MONTH = 8  # August
-
-
-def swapped_date(date_str):
-    """The day/month-transposed reading of a date, or None if unambiguous."""
-    year, month, day = int(date_str[:4]), int(date_str[5:7]), int(date_str[8:10])
-    if day > 12:
-        return None
-    try:
-        return date(year, day, month).isoformat()
-    except ValueError:
-        return None
-
-
-def repair_transposed_dates(matches):
-    """
-    Correct day/month transpositions, using match_id order as ground truth.
-
-    Each ambiguous date has exactly two readings (as stored, or transposed).
-    Choosing per-match against a local median fails when a whole matchweek is
-    transposed together -- the local median moves with it and nothing looks
-    like an outlier. So this picks the readings for the whole sequence at once,
-    by dynamic programming over match_id order, minimising:
-
-      * backward steps  -- a later match dated before an earlier one, and
-      * implausible forward jumps -- gaps longer than a plausible break.
-
-    Unambiguous dates (day > 12) have a single reading and act as fixed anchors
-    that pin the rest of the sequence.
-
-    Returns the list of (match_id, old, new) corrections applied.
-    """
-    ordered = sorted(matches, key=lambda x: x['match_id'])
-
-    options = []
-    for match in ordered:
-        as_stored = date.fromisoformat(match['date'])
-        transposed = swapped_date(match['date'])
-        if transposed is None or transposed == match['date']:
-            options.append([as_stored])
-        else:
-            options.append([as_stored, date.fromisoformat(transposed)])
-
-    def step_cost(previous, current):
-        delta = (current - previous).days
-        if delta < 0:
-            return -delta * BACKWARD_PENALTY
-        return max(0, delta - PLAUSIBLE_GAP_DAYS)
-
-    # Forward pass: best[i][k] = cheapest cost to reach option k of match i.
-    best = [[0.0] * len(opts) for opts in options]
-    back = [[0] * len(opts) for opts in options]
-    for i in range(1, len(options)):
-        for k, current in enumerate(options[i]):
-            costs = [best[i - 1][j] + step_cost(previous, current)
-                     for j, previous in enumerate(options[i - 1])]
-            back[i][k] = min(range(len(costs)), key=costs.__getitem__)
-            best[i][k] = costs[back[i][k]]
-
-    # Backtrack the cheapest path.
-    last = len(options) - 1
-    choice = min(range(len(options[last])), key=lambda k: best[last][k])
-    chosen = [0] * len(options)
-    for i in range(last, -1, -1):
-        chosen[i] = choice
-        if i:
-            choice = back[i][choice]
-
-    corrections = []
-    for match, opts, k in zip(ordered, options, chosen):
-        picked = opts[k].isoformat()
-        if picked != match['date']:
-            corrections.append((match['match_id'], match['date'], picked))
-            match['date'] = picked
-
-    return corrections
 
 
 def season_of(date_str):
@@ -207,19 +109,39 @@ def rebuild(matches, verbose=True):
 
     Returns (calc, seeding_log).
     """
-    # Ordered by match_id, not date. IDs are issued per matchweek in fixture
-    # order, so ID order is the true match order and -- unlike the dates -- it
-    # is not corrupted. The ELO chain is order-dependent: replaying a match out
-    # of sequence applies its update against the wrong prior ratings.
-    ordered = sorted(matches, key=lambda x: x['match_id'])
+    # Ordered by date then home team -- see elo_calculator.chain_order. The ELO
+    # chain is order-dependent: replaying a match out of sequence applies its
+    # update against the wrong prior ratings. Records with no score (an
+    # unplayed fixture, or the "Season v Start" scrape artefact) are left alone.
+    ordered = sorted((m for m in matches if 'home_goals' in m), key=chain_order)
     calc = ELOCalculator(k_factor=20, home_advantage=100, use_mov=True,
                          default_elo=SEED_ELO)
 
     first_season = season_of(ordered[0]['date'])
     seeding_log = []
+    promoted_done = False
+
+    def seed_promoted():
+        prev = f'{int(PROMOTED_SEASON[:4]) - 1}-{PROMOTED_SEASON[2:4]}'
+        avg, bottom = bottom_four_average(ordered, prev, calc.current_elo)
+        if avg is None:
+            return
+        for team in PROMOTED_TEAMS:
+            stale = calc.current_elo.get(team)
+            calc.current_elo[team] = avg
+            calc.seeded_teams[team] = avg
+            seeding_log.append((team, PROMOTED_SEASON, avg,
+                                f'bottom-4 of {prev}: {", ".join(bottom)}'
+                                + (f'; replaces stale {stale}' if stale else '')))
 
     for match in ordered:
         season = season_of(match['date'])
+
+        # Once, before the first game of the season. Doing it after the replay
+        # would wipe everything the promoted clubs have earned since.
+        if season >= PROMOTED_SEASON and not promoted_done:
+            seed_promoted()
+            promoted_done = True
 
         # A team appearing for the first time after the opening season is a
         # promotion. Seed it by the same locked rule used for the upcoming
@@ -234,7 +156,7 @@ def rebuild(matches, verbose=True):
                 seeding_log.append((team, season, SEED_ELO, 'opening-season baseline'))
                 continue
             prev = f'{int(season[:4]) - 1}-{season[:4][2:]}'
-            avg, teams = bottom_four_average(matches, prev, calc.current_elo)
+            avg, teams = bottom_four_average(ordered, prev, calc.current_elo)
             if avg is None:
                 avg = SEED_ELO
                 note = 'no prior season in data; baseline'
@@ -261,6 +183,10 @@ def rebuild(matches, verbose=True):
             match['home_elo'], match['away_elo'])
         match['elo_processed'] = True
 
+    # Pre-season: no game of PROMOTED_SEASON yet, but its fixtures need pricing.
+    if not promoted_done:
+        seed_promoted()
+
     return calc, seeding_log
 
 
@@ -280,58 +206,19 @@ def main():
 
     print(f'Loaded {len(matches)} matches from {data_dir}')
 
-    # 1a. Repair the corrupt-year dates
-    fixed = 0
-    for m in matches:
-        if m['date'] in DATE_CORRECTIONS:
-            m['date'] = DATE_CORRECTIONS[m['date']]
-            fixed += 1
-    print(f'  repaired {fixed} corrupt-year dates')
-
-    # 1b. Repair day/month transpositions
-    corrections = repair_transposed_dates(matches)
-    print(f'  repaired {len(corrections)} day/month-transposed dates '
-          f'({len(corrections) / len(matches):.1%} of the dataset)')
-    if corrections:
-        by_year = Counter(old[:4] for _, old, _ in corrections)
-        print(f'    by year: {dict(sorted(by_year.items()))}')
-        for mid, old, new in corrections[:5]:
-            print(f'    e.g. match {mid}: {old} -> {new}')
-
-    # 2. Replay the chain
     calc, seeding_log = rebuild(matches)
-    print(f'  rebuilt {len(matches)} matches across {len(calc.current_elo)} teams')
+    played = sum('home_goals' in m for m in matches)
+    print(f'  rebuilt {played} matches across {len(calc.current_elo)} teams')
 
     print('\nSeeding decisions taken during the rebuild:')
     for team, season, value, note in seeding_log:
         print(f'  {team:<16s} {season}  ->  {value}   ({note})')
 
-    # 3. Seed the upcoming season's promoted teams
-    last_season = season_of(max(m['date'] for m in matches))
-    avg, bottom = bottom_four_average(matches, last_season, calc.current_elo)
-    print(f'\n{last_season} bottom four: {", ".join(bottom)}')
-    for team in bottom:
-        print(f'    {team:<16s} {calc.current_elo[team]}')
-    print(f'  average -> {avg}')
-
-    print('\nSeeding promoted teams (deliberate seed, not a fallback):')
-    for team in PROMOTED_TEAMS:
-        # Ipswich Town normalises to 'Ipswich' and already carries a stale
-        # rating from an earlier PL spell. The locked rule says seed all three
-        # promoted sides at the bottom-four average, so the stale value is
-        # replaced rather than carried forward.
-        key = 'Ipswich' if team == 'Ipswich Town' else team
-        previous = calc.current_elo.get(key)
-        calc.current_elo[key] = avg
-        calc.seeded_teams[key] = avg
-        was = f' (replacing stale {previous})' if previous is not None else ''
-        print(f'  {key:<16s} -> {avg}{was}')
-
     if args.dry_run:
         print('\n[dry run] nothing written')
         return
 
-    # 4. Write out
+    # Write out
     with open(out_dir / 'matches_data.json', 'w') as f:
         json.dump(matches, f, indent=2)
 

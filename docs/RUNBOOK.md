@@ -69,7 +69,10 @@ reports, and writes nothing new.
 # a. Scrape last matchweek's results + refresh ELO and the JSON data files
 python3 odds_calculator.py
 
+#    It ends with the match data check: if that FAILS, fix the file first.
+
 # b. Sanity-check the model before staking anything against it
+python3 tools/check_matches.py      # again, once data/E0_2627.csv is updated
 python3 tools/validate_elo.py
 python3 tools/validate_poisson.py
 
@@ -254,6 +257,7 @@ python3 -c "import json;[print(b['bet_id'],b['status'],b['fixture'],b['selection
 ## 6. Supporting tools
 
 ```bash
+python3 tools/check_matches.py           # missing/duplicate/misdated games (exit 1)
 python3 tools/validate_elo.py            # ELO output vs recorded results
 python3 tools/validate_poisson.py        # Poisson probabilities sum/consistency
 python3 tools/rebuild_elo.py --dry-run   # rebuild ratings from match history

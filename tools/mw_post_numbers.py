@@ -9,7 +9,7 @@ the grid's marginal means (0-15 grid, 6dp cells), not a re-derived formula.
 
 The fixtures are whatever data/upcoming_fixtures.json holds; the matchweek
 number only labels the output. The E0 CSV (football-data format) is read only to
-check the Leeds v Newcastle caveat still matches the data.
+check that no played match is missing from data/matches_data.json.
 
 Prints only "written <path>". Run from the repo root with the venv:
     venv/bin/python tools/mw_post_numbers.py <matchweek> <path/to/E0.csv>
@@ -17,7 +17,6 @@ Prints only "written <path>". Run from the repo root with the venv:
 
 import argparse
 import contextlib
-import csv
 import io
 import json
 import sys
@@ -28,6 +27,7 @@ sys.path.insert(0, str(ROOT))
 
 from elo_calculator import calculate_fair_odds  # noqa: E402
 from odds_calculator import OddsCalculator  # noqa: E402
+from tools.check_matches import read_csv_games  # noqa: E402
 
 DATA = ROOT / 'data'
 POSTS = ROOT / 'docs' / 'posts'
@@ -51,9 +51,6 @@ TAG_BAND = '[model: calculate_fair_odds | data/elo_bands.json + data/current_elo
 # calculate_poisson's grid comes from goals in matches_data.json only. ELO values
 # never enter it; current_elo.json only decides which teams get a grid at all.
 TAG_POIS = '[model: calculate_poisson | data/matches_data.json]'
-
-# Leeds v Newcastle caveat: kept until the user confirms the data is fixed.
-LN_HOME, LN_AWAY, LN_DATE, LN_SCORE = 'Leeds', 'Newcastle', '2026-09-14', (4, 1)
 
 
 def die(msg):
@@ -127,32 +124,20 @@ def check_windows(matches, teams):
             f'date order for: {", ".join(sorted(bad))}. No numbers were written.')
 
 
-def e0_date(s):
-    d, mth, y = s.strip().split('/')
-    return f'{int(y) + 2000 if len(y) == 2 else int(y):04d}-{int(mth):02d}-{int(d):02d}'
-
-
-def check_leeds_newcastle(e0_path, matches):
-    """The caveat says the match is in E0 but missing from matches_data. Check both."""
+def check_against_e0(e0_path, matches):
+    """Stop if a played 2026/27 match in the E0 file is not in matches_data."""
     try:
-        with open(e0_path, newline='', encoding='utf-8-sig') as f:
-            rows = list(csv.DictReader(f))
-    except OSError as e:
-        die(f'cannot read E0 file {e0_path}: {e.strerror}')
-    need = {'Date', 'HomeTeam', 'AwayTeam', 'FTHG', 'FTAG'}
-    if not rows or not need <= set(rows[0]):
-        die(f'{e0_path} is empty or lacks the football-data columns {sorted(need)}')
-    in_e0 = [r for r in rows
-             if r['HomeTeam'] == LN_HOME and r['AwayTeam'] == LN_AWAY
-             and e0_date(r['Date']) == LN_DATE
-             and (int(r['FTHG']), int(r['FTAG'])) == LN_SCORE]
-    in_md = [m for m in matches
-             if m.get('home_team') == LN_HOME and m.get('away_team') == LN_AWAY
-             and m.get('date', '') >= SEASON_START]
-    if not in_e0 or in_md:
-        die(f'the {LN_HOME} {LN_SCORE[0]}-{LN_SCORE[1]} {LN_AWAY} ({LN_DATE}) caveat no '
-            f'longer matches the data (in E0: {bool(in_e0)}; 2026/27 {LN_HOME} v '
-            f'{LN_AWAY} in {SRC_MD}: {bool(in_md)}). Review the caveat before running.')
+        played = read_csv_games(e0_path)
+    except (OSError, KeyError, ValueError) as e:
+        die(f'cannot read E0 file {e0_path}: {e!r}')
+    if not played:
+        die(f'{e0_path} has no played matches')
+    stored = {(m['home_team'], m['away_team']) for m in matches
+              if m.get('date', '') >= SEASON_START and 'home_goals' in m}
+    gone = [f'{h} v {a} ({v[0]})' for (_, h, a), v in played.items() if (h, a) not in stored]
+    if gone:
+        die(f'played in {e0_path} but missing from {SRC_MD}: {", ".join(gone)}. '
+            f'Run tools/check_matches.py. No numbers were written.')
 
 
 def grid_numbers(matrix):
@@ -291,7 +276,7 @@ def main():
         die(f'{out.relative_to(ROOT)} already exists; delete it first to regenerate')
 
     matches = load(DATA / 'matches_data.json')
-    check_leeds_newcastle(args.e0, matches)
+    check_against_e0(args.e0, matches)
 
     fixtures = load(DATA / 'upcoming_fixtures.json')
     teams = [t for f in fixtures for t in (f['home_team'], f['away_team'])]
@@ -331,9 +316,6 @@ def main():
         '',
         '**Known data caveats (not fixed here):**',
         '',
-        '- Leeds 4-1 Newcastle (14 Sep 2026) is in `data/E0_2627.csv` but missing from '
-        '`data/matches_data.json` and `data/elo_history.json`. Both clubs\' ELO, Poisson '
-        'inputs and season averages exclude it.',
         '- `calculate_team_stats` takes each team\'s "last 10" from the end of '
         '`data/matches_data.json`. '
         + (f'The file is not fully in date order ({out_of_order} 2026/27 match(es) sit '

@@ -87,3 +87,18 @@ def test_fully_scored_matches_process_normally(calc):
     calc.update_elo_ratings()
 
     assert all(m.get('elo_processed') for m in calc.matches_data)
+
+
+def test_processes_in_date_then_home_team_order_not_id_order(calc, capsys):
+    calc.matches_data = [
+        make_match(1, 'Leeds', 'Spurs', 1, 0, date='2026-09-20'),
+        make_match(9, 'Everton', 'Fulham', 1, 0, date='2026-09-14'),
+        make_match(8, 'Leeds', 'Newcastle', 4, 1, date='2026-09-14'),
+    ]
+
+    calc.update_elo_ratings()
+
+    out = capsys.readouterr().out
+    assert out.index('Everton (') < out.index('Leeds (') < out.index('2026-09-20')
+    first, second = calc.matches_data[2], calc.matches_data[0]
+    assert second['home_elo'] > first['home_elo']
