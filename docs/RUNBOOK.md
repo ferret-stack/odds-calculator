@@ -102,9 +102,19 @@ ODDS_DRIVER_PATH=/path/to/geckodriver
 ODDS_BROWSER_BINARY=/path/to/firefox
 ```
 
-`odds_calculator.py` auto-detects which matches to scrape: it takes the highest
-match ID already in `matches_data.json` and scrapes the next 10. So it wants
-running once per matchweek, in order -- not twice, and not skipped.
+`odds_calculator.py` works out which matches to scrape: every match ID of the
+season not yet in `matches_data.json`, matchweek by matchweek, stopping at the
+first new matchweek with no finished game. Only games the site marks as full
+time are saved. So it is safe to run mid-round, twice, or a week late, and a
+postponed game is picked up on the first run after it is played. It ends with a
+round summary, and exits with an error if a finished game could not be read;
+running it again retries.
+
+Write the matchweek post's numbers (`tools/mw_post_numbers.py`) once the round is
+complete: mid-round, the fixtures file can hold games from two rounds.
+
+Every August, set `SEASON_FIRST_ID` in `scrapers/rounds.py` to the match ID of
+the new season's first game.
 
 ---
 

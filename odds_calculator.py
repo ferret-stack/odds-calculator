@@ -36,6 +36,7 @@ from selenium.webdriver.firefox.options import Options
 
 from scrapers.browser import make_driver, accept_cookies
 from scrapers.match_stats import scrape_match_stats
+from scrapers import rounds
 from env_config import load_dotenv, odds_api_keys, request_with_key_failover
 
 # ============================================
@@ -247,6 +248,22 @@ class OddsCalculator:
                       f"{m.get('home_team', '?')} vs {m.get('away_team', '?')}")
             new_matches = [m for m in new_matches if m not in unscoreable]
 
+        # A postponed or retried game can arrive after later games have already
+        # been rated. Adding it on the end would rate it out of order, so replay
+        # the whole chain, and put the file back in date order for the
+        # "last 10" windows.
+        rated = [m for m in self.matches_data if m.get('elo_processed')]
+        if new_matches and rated and chain_order(new_matches[0]) < max(map(chain_order, rated)):
+            from tools.rebuild_elo import rebuild
+            late = new_matches[0]
+            print(f"  {late['home_team']} v {late['away_team']} ({late['date']}) comes before "
+                  f"games already rated -- rebuilding the full chain")
+            calc, _ = rebuild(self.matches_data)
+            self.matches_data.sort(key=chain_order)
+            self.current_elo = calc.current_elo
+            self.elo_history = calc.elo_history
+            return calc
+
         if new_matches:
             print(f"  Processing {len(new_matches)} new matches...")
 
@@ -305,13 +322,58 @@ class OddsCalculator:
     # MATCH SCRAPING
     # ============================================
     
-    def scrape_matches(self, first_match_id, last_match_id):
-        """Scrape new matches from Premier League website"""
-        print(f"\nScraping matches {first_match_id} to {last_match_id}...")
+    def scrape_season(self):
+        """
+        Collect every finished game of the season that is not stored yet.
+
+        Safe to run at any time and any number of times: gaps in earlier
+        matchweeks are retried, and it only moves past the latest matchweek
+        while that keeps turning up finished games.
+
+        Returns {match_id: reason} for games that could not be read.
+        """
+        def stored():
+            return {m['match_id'] for m in self.matches_data}
+
+        failed = {}
+        summary = []
+        latest = rounds.latest_round(stored())
+        for number in range(1, rounds.ROUNDS + 1):
+            wanted = rounds.missing_ids(number, stored())
+            if not wanted:
+                continue
+            saved, not_finished, errors = self.scrape_matches(wanted)
+            failed.update(errors)
+            line = (f"Matchweek {number}: {len(saved)} saved now, "
+                    f"{rounds.GAMES_PER_ROUND - len(rounds.missing_ids(number, stored()))}"
+                    f"/{rounds.GAMES_PER_ROUND} stored")
+            if not_finished:
+                line += f", {len(not_finished)} not finished (will retry next run)"
+            if errors:
+                line += f", {len(errors)} FAILED"
+            summary.append(line)
+            if number > latest and not saved:
+                break
+
+        print("\nROUND SUMMARY")
+        for line in summary or ['Nothing left to scrape this season']:
+            print(f"  {line}")
+        return failed
+
+    def scrape_matches(self, match_ids):
+        """
+        Scrape the given matches, storing only those that have finished.
+
+        Returns (new matches, {match_id: status} for games not finished,
+        {match_id: reason} for games that could not be read).
+        """
+        print(f"\nScraping {len(match_ids)} match(es) from {match_ids[0]}...")
         
         new_matches = []
+        not_finished = {}
+        failed = {}
         
-        for match_id in range(first_match_id, last_match_id + 1):
+        for match_id in match_ids:
             # Check if match already exists
             if any(m['match_id'] == match_id for m in self.matches_data):
                 print(f"  Match {match_id} already exists, skipping...")
@@ -322,6 +384,20 @@ class OddsCalculator:
 
             try:
                 driver.get(url)
+
+                # Before full time the page shows a kick-off time or a live
+                # score, and a live score reads exactly like a final one.
+                status_elem = WebDriverWait(driver, 15).until(
+                    EC.presence_of_element_located(
+                        (By.CSS_SELECTOR, '[data-testid="matchStatus"]')))
+                status = rounds.parse_status(status_elem.get_attribute('class'))
+                if status is None:
+                    raise ValueError('no match status on the page; has its layout changed?')
+                if status != rounds.FULL_TIME:
+                    print(f"  · Match {match_id} not finished ({status}), will retry next run")
+                    not_finished[match_id] = status
+                    continue
+
                 time.sleep(5)
 
                 accept_cookies(driver)
@@ -336,13 +412,7 @@ class OddsCalculator:
                 
                 # Get date
                 date_elem = driver.find_element(By.XPATH, '/html/body/main//div[1]/div[2]/div[2]/div[1]/div/div/div/section/div[1]/div[2]/span[1]')
-                date_text = date_elem.text.strip()
-                try:
-                    match_date = datetime.strptime(date_text, '%a %d %b %Y')
-                except ValueError:
-                    current_year = datetime.now().year
-                    date_with_year = f"{date_text} {current_year}"
-                    match_date = datetime.strptime(date_with_year, '%a %d %b %Y')
+                match_date = rounds.parse_match_date(date_elem.text)
                 
                 # Get scores
                 home_goals = int(driver.find_element(By.XPATH, '/html/body/main/div[1]/div[2]/div[2]/div[1]/div/div/header/div/div[2]/div/span[1]').text)
@@ -434,7 +504,9 @@ class OddsCalculator:
                 print(f"  ✓ Match {match_id}: {home_team} {home_goals}-{away_goals} {away_team}")
                 
             except Exception as e:
-                print(f"  ✗ Error scraping match {match_id}: {e}")
+                reason = str(e).strip().split('\n')[0] or type(e).__name__
+                print(f"  ✗ Error scraping match {match_id}: {reason}")
+                failed[match_id] = reason
             
             finally:
                 driver.quit()
@@ -445,7 +517,7 @@ class OddsCalculator:
         if new_matches:
             self.save_matches_data()
         
-        return new_matches
+        return new_matches, not_finished, failed
     
     # ============================================
     # BOOKMAKER ODDS
@@ -1142,17 +1214,8 @@ class OddsCalculator:
 if __name__ == "__main__":
     calc = OddsCalculator()
     
-    # 1. Auto-calculate match IDs based on last scraped match
-    if calc.matches_data:
-        last_scraped_id = max(m['match_id'] for m in calc.matches_data)
-        first_match_id = last_scraped_id + 1
-    else:
-        first_match_id = 2561994  # Fallback for first run
-    
-    last_match_id = first_match_id + 9  # 10 matches per matchweek
-    
-    print(f"Auto-detected: Scraping matches {first_match_id} to {last_match_id}")
-    calc.scrape_matches(first_match_id, last_match_id)
+    # 1. Collect every finished game not stored yet
+    failed = calc.scrape_season()
     
     # 2. Update ELO ratings
     calc.update_elo_ratings()
@@ -1162,7 +1225,12 @@ if __name__ == "__main__":
     
     # 4. Fail loudly if a game is missing, duplicated or misdated
     from tools.check_matches import run_check
-    if not run_check(calc.data_dir):
+    passed = run_check(calc.data_dir)
+    if failed:
+        print(f"\n✗ {len(failed)} game(s) could not be read. Run this again to retry:")
+        for match_id, reason in failed.items():
+            print(f"    {match_id}: {reason}")
+    if failed or not passed:
         raise SystemExit(1)
 
     print("\n✅ Complete! Push files to GitHub to update your website.")

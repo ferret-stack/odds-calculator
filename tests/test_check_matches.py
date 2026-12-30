@@ -71,11 +71,12 @@ class TestCheck(unittest.TestCase):
         self.assertEqual(len(errors), 1)
         self.assertIn(f"{gone['home_team']} 1-0 {gone['away_team']}", errors[0])
 
-    def test_failed_scrape_is_caught_before_the_csv_arrives(self):
+    def test_gap_warns_until_the_csv_arrives(self):
         ref = {k: v for k, v in self.ref.items() if v[0] < '2025-08-20'}
         self.matches.pop(425)
         errors, warnings = self.run_it(ref=ref)
-        self.assertOneError(errors, 'no record for match ID(s) 1046')
+        self.assertEqual(errors, [])
+        self.assertOneError(warnings, 'no record for match ID(s) 1046')
         self.assertOneError(warnings, 'download the new CSV')
 
     def test_postponed_game_warns_but_does_not_fail(self):

@@ -6,9 +6,9 @@ Errors (exit code 1):
   * the same fixture stored twice in a season, or a match_id used twice
   * a played game in the football-data CSVs that is not in the file, or a
     stored game whose score or date disagrees with them
-  * a gap in the current season's match IDs that the CSV cannot explain. The
-    scraper only ever moves forward, so a game it fails on is never retried;
-    that is how Leeds v Newcastle (2026-09-14) went missing.
+
+Gaps in the current season's match IDs are only a warning: the scraper retries
+them on every run, and reports for itself any finished game it could not read.
 
 The dates matter because the ELO chain runs in date order. Only the date, team
 and score columns of the CSVs are read, never the odds.
@@ -123,11 +123,12 @@ def check(matches, reference, today=None):
         if len(gaps) > 10:
             text += f' and {len(gaps) - 10} more'
         if missing_now:
-            warnings.append(text + ' (see the missing games below)')
+            text += ' (see the missing games below)'
         elif csv_is_current:
-            warnings.append(text + ' (every played game is present, so probably postponed)')
+            text += ' (every played game is present, so probably postponed)'
         else:
-            errors.append(text + '; the scraper failed on it and will not retry')
+            text += ' (not finished when last scraped; the next run retries)'
+        warnings.append(text)
     return errors, warnings
 
 
