@@ -1,78 +1,78 @@
 {
   "Arsenal": {
-    "elo": 2012,
+    "elo": 2016,
     "rank": 1
   },
   "Man City": {
-    "elo": 1989,
+    "elo": 1985,
     "rank": 2
   },
   "Liverpool": {
-    "elo": 1900,
+    "elo": 1916,
     "rank": 3
   },
   "Brighton": {
-    "elo": 1890,
+    "elo": 1889,
     "rank": 4
   },
   "Aston Villa": {
-    "elo": 1872,
+    "elo": 1856,
     "rank": 5
   },
   "Brentford": {
-    "elo": 1848,
+    "elo": 1856,
     "rank": 6
   },
-  "Newcastle": {
-    "elo": 1831,
+  "Bournemouth": {
+    "elo": 1838,
     "rank": 7
   },
-  "Bournemouth": {
-    "elo": 1827,
+  "Chelsea": {
+    "elo": 1835,
     "rank": 8
   },
-  "Chelsea": {
-    "elo": 1822,
+  "Leeds": {
+    "elo": 1829,
     "rank": 9
   },
-  "Leeds": {
-    "elo": 1809,
+  "Newcastle": {
+    "elo": 1827,
     "rank": 10
   },
   "Man Utd": {
-    "elo": 1800,
+    "elo": 1806,
     "rank": 11
   },
   "Nott'm Forest": {
-    "elo": 1787,
+    "elo": 1791,
     "rank": 12
   },
   "Spurs": {
-    "elo": 1771,
+    "elo": 1772,
     "rank": 13
   },
-  "Hull City": {
-    "elo": 1757,
+  "Everton": {
+    "elo": 1756,
     "rank": 14
   },
   "Fulham": {
-    "elo": 1752,
+    "elo": 1748,
     "rank": 15
-  },
-  "Everton": {
-    "elo": 1752,
-    "rank": 16
   },
   "West Ham": {
     "elo": 1741,
+    "rank": 16
+  },
+  "Hull City": {
+    "elo": 1737,
     "rank": 17
   },
   "Crystal Palace": {
-    "elo": 1739,
+    "elo": 1728,
     "rank": 18
   },
   "Sunderland": {
-    "elo": 1730,
+    "elo": 1724,
     "rank": 19
   },
   "West Brom": {
@@ -80,15 +80,15 @@
     "rank": 20
   },
   "Coventry City": {
-    "elo": 1668,
+    "elo": 1660,
     "rank": 21
-  },
-  "Ipswich": {
-    "elo": 1664,
-    "rank": 22
   },
   "Wolves": {
     "elo": 1658,
+    "rank": 22
+  },
+  "Ipswich": {
+    "elo": 1651,
     "rank": 23
   },
   "Luton": {

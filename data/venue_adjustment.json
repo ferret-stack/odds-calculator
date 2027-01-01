@@ -1,11 +1,11 @@
 {
-  "home_multiplier": 1.104,
-  "away_multiplier": 0.894,
-  "home_win_rate": 0.5697,
-  "away_win_rate": 0.4611,
-  "combined_rate": 0.5158,
-  "sample_size": 2435,
-  "stronger_home_games": 1227,
-  "stronger_away_games": 1208,
-  "last_updated": "2026-12-30"
+  "home_multiplier": 1.103,
+  "away_multiplier": 0.896,
+  "home_win_rate": 0.5696,
+  "away_win_rate": 0.463,
+  "combined_rate": 0.5166,
+  "sample_size": 2445,
+  "stronger_home_games": 1229,
+  "stronger_away_games": 1216,
+  "last_updated": "2027-01-01"
 }
